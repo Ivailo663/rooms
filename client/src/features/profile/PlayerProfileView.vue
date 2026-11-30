@@ -1,5 +1,8 @@
 <template>
-  <div class="!mx-auto flex w-full max-w-3xl flex-col">
+  <!-- Bottom room of its own on a phone: there App's content area has none
+       (it keeps the deck edge to edge), and the page's last row shouldn't sit
+       on the edge. Wider screens get App's padding. -->
+  <div class="!mx-auto flex w-full max-w-3xl flex-col !pb-6 md:!pb-0">
     <BackButton />
 
     <!-- PROF-29: an id that isn't a number never reaches the server. -->

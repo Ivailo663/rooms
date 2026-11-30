@@ -19,8 +19,14 @@
     <!-- NAV-15: signing in sets the user before the app leaves /auth. -->
     <AppSidebar v-if="authStore.user && route.name !== 'auth'" />
 
-    <!-- Main content -->
-    <div class="relative flex-1 h-[100dvh] overflow-y-auto !p-4">
+    <!-- Main content. On a phone (below md, as useIsPhone) there's no bottom
+         padding: the deck's next card peeks up and runs off the screen's edge,
+         like a native app, instead of stopping short above a strip of padding.
+         Only the safe area under an iPhone's home indicator is kept clear
+         (0 everywhere else). Wider screens keep the usual 16px. -->
+    <div
+      class="relative flex-1 h-[100dvh] overflow-y-auto !px-4 !pt-4 !pb-[env(safe-area-inset-bottom)] md:!pb-4"
+    >
       <RouterView />
     </div>
   </div>
