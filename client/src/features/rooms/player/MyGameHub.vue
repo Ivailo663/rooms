@@ -49,7 +49,10 @@
           :class="{ 'hub-glow--live': isLive }"
         />
         <!-- Holding the leave button fades the whole card to a veil (CARD-35). -->
+        <!-- Keyed by the game, so the next game gets a fresh, hidden veil
+             instead of this one fading out over it (CARD-35). -->
         <HoldWash
+          :key="primaryGame.timeslotId"
           action="leave"
           :active="leaveHolding || leaving"
           :committed="leaving"
@@ -213,7 +216,7 @@ import { socket } from "@/socket";
 import type { JoinedSlotSummary } from "@football/shared";
 import { useAuthStore } from "@/stores/auth";
 import { useLeaveTimeslot } from "../composables/queries";
-import { useGameMode } from "../composables/useGameMode";
+import { useGameMode, handingOver } from "../composables/useGameMode";
 import { useNow } from "../composables/useNow";
 import { isSlotLiveNow, isSlotFailedNow } from "../composables/isSlotLiveNow";
 import {
@@ -336,6 +339,8 @@ const invalidateJoinedSlots = () => {
 };
 
 onMounted(() => {
+  // The deck has left; whenever it returns it follows its query again.
+  handingOver.value = false;
   socket.on(TIMESLOT_MEMBERSHIP_CHANGED_EVENT, invalidateJoinedSlots);
   socket.on(TIMESLOT_STATUS_CHANGED_EVENT, invalidateJoinedSlots);
 });

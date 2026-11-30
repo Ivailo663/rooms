@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount } from "vue";
+import { onMounted, onBeforeUnmount, shallowRef, watch } from "vue";
 import { useQueryClient } from "@tanstack/vue-query";
 import { socket } from "@/socket";
 import type {
@@ -20,6 +20,7 @@ import type {
 } from "@football/shared";
 import { useGetPlayableRooms } from "../composables/queries";
 import { useActiveDay } from "@/composables/useActiveDay";
+import { handingOver } from "../composables/useGameMode";
 import PlayableRoomCard from "./PlayableRoomCard.vue";
 
 const TIMESLOT_MEMBERSHIP_CHANGED_EVENT = "timeslot-membership:changed";
@@ -30,7 +31,19 @@ defineProps<{ search: string }>();
 
 const activeDay = useActiveDay();
 const queryClient = useQueryClient();
-const { data: roomList } = useGetPlayableRooms(activeDay);
+const { data: liveRooms } = useGetPlayableRooms(activeDay);
+
+// What the deck shows. It follows the query, except while the hub is taking
+// over: a confirmed join refetches the rooms during the deck's exit fade, and
+// drawing that would flash the new seat before the hub appears (CARD-33).
+const roomList = shallowRef(liveRooms.value);
+watch(
+  [liveRooms, handingOver],
+  ([rooms, leaving]) => {
+    if (!leaving) roomList.value = rooms;
+  },
+  { immediate: true }
+);
 
 const handleMembershipChanged = ({
   timeslotId,
