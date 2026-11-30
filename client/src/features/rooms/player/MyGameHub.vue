@@ -3,9 +3,7 @@
        above the card, and at full card height that half would fall outside the
        view, which clips it (CARD-37). The hub reserves the room itself rather
        than relying on whatever padding the view around it happens to have. -->
-  <div
-    class="flex h-full w-full flex-col items-center justify-around !gap-3 !pt-4"
-  >
+  <div class="flex h-full w-full flex-col items-center justify-around !gap-3">
     <!-- Multi-game switcher -->
     <div v-if="orderedGames.length > 1" class="flex items-center !gap-1.5">
       <button
@@ -49,7 +47,10 @@
           :class="{ 'hub-glow--live': isLive }"
         />
         <!-- Holding the leave button fades the whole card to a veil (CARD-35). -->
+        <!-- Keyed by the game, so the next game gets a fresh, hidden veil
+             instead of this one fading out over it (CARD-35). -->
         <HoldWash
+          :key="primaryGame.timeslotId"
           action="leave"
           :active="leaveHolding || leaving"
           :committed="leaving"
@@ -213,7 +214,7 @@ import { socket } from "@/socket";
 import type { JoinedSlotSummary } from "@football/shared";
 import { useAuthStore } from "@/stores/auth";
 import { useLeaveTimeslot } from "../composables/queries";
-import { useGameMode } from "../composables/useGameMode";
+import { useGameMode, handingOver } from "../composables/useGameMode";
 import { useNow } from "../composables/useNow";
 import { isSlotLiveNow, isSlotFailedNow } from "../composables/isSlotLiveNow";
 import {
@@ -336,6 +337,8 @@ const invalidateJoinedSlots = () => {
 };
 
 onMounted(() => {
+  // The deck has left; whenever it returns it follows its query again.
+  handingOver.value = false;
   socket.on(TIMESLOT_MEMBERSHIP_CHANGED_EVENT, invalidateJoinedSlots);
   socket.on(TIMESLOT_STATUS_CHANGED_EVENT, invalidateJoinedSlots);
 });

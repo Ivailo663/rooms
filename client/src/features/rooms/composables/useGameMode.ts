@@ -7,10 +7,17 @@ import { useGetJoinedSlots } from "./queries";
 // so the hub re-takes the screen — that flip is the "you're in" moment.
 const browsingOverride = ref(false);
 
+// The deck is on its way out because the hub is taking over. The deck holds
+// the rooms it showed until then, so a refetch that lands during its exit
+// fade can't draw the new seat on the way out (CARD-33). The hub clears it
+// when it mounts, which is after the deck has gone.
+export const handingOver = ref(false);
+
 // Standalone so join flows can flip back to the hub without subscribing to
 // the joined-slots query.
 export const returnToGame = () => {
   browsingOverride.value = false;
+  handingOver.value = true;
 };
 
 export const useGameMode = () => {

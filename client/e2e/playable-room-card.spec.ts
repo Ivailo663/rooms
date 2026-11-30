@@ -1036,7 +1036,7 @@ test.describe("hold to join or leave, with real touch", () => {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [at] });
     await page.waitForTimeout(600);
-    await expect(current).toHaveClass(/slot-tile--holding/);
+    await expect(current.locator("[data-hold-wash]")).toHaveClass(/hold-wash--active/);
     const during = await current.boundingBox();
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await cdp.detach();

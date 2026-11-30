@@ -40,6 +40,7 @@ vi.mock("../composables/queries", async () => {
 });
 
 import MyGameHub from "./MyGameHub.vue";
+import { handingOver, returnToGame } from "../composables/useGameMode";
 
 let wrapper: VueWrapper | undefined;
 
@@ -60,6 +61,17 @@ const mountHub = () => {
 afterEach(() => {
   wrapper?.unmount();
   wrapper = undefined;
+});
+
+describe("MyGameHub hand-over", () => {
+  it("CARD-33: mounting the hub ends the deck's freeze, so the deck follows its rooms on any return", () => {
+    returnToGame();
+    expect(handingOver.value).toBe(true);
+
+    mountHub();
+
+    expect(handingOver.value).toBe(false);
+  });
 });
 
 describe("MyGameHub status pill", () => {
@@ -189,6 +201,19 @@ describe("MyGameHub hold to leave", () => {
       const next = w.get("[data-hold-wash]");
       expect(next.classes()).not.toContain("hold-wash--active");
       expect(next.text()).toContain("(Keep holding)");
+    });
+
+    it("CARD-35: moving on to the next game shows a fresh veil, not the old one fading out over it", async () => {
+      const w = mountHub();
+      await fullHold(w);
+      const old = w.get("[data-hold-wash]").element;
+
+      joinedSlots().value = [{ ...slot, timeslotId: 2 }];
+      await nextTick();
+
+      const next = w.get("[data-hold-wash]");
+      expect(next.element).not.toBe(old);
+      expect(next.classes()).not.toContain("hold-wash--active");
     });
 
     it("CARD-35: leaving the last game takes the hub away with the veil still up", async () => {
