@@ -145,13 +145,13 @@ describe("TimeCarousel seat bar", () => {
     const [joined, pending] = tiles(w);
     const check = joined!.find('[data-marker="joined"]');
     expect(check.exists()).toBe(true);
-    expect(check.find("i.fa-check").exists()).toBe(true);
+    expect(check.find('[data-icon="check"]').exists()).toBe(true);
     expect(joined!.find(".bg-emerald-400").exists()).toBe(false);
     expect(joined!.find(".bg-amber-400").exists()).toBe(false);
 
     const dot = pending!.find('[data-marker="pending"]');
     expect(dot.classes()).toContain("bg-amber-400");
-    expect(pending!.find("i.fa-check").exists()).toBe(false);
+    expect(pending!.find('[data-icon="check"]').exists()).toBe(false);
     expect(pending!.findAll("[data-marker]")).toHaveLength(1);
   });
 
@@ -371,7 +371,9 @@ describe("TimeCarousel features", () => {
       html.indexOf("data-time")
     );
     expect(first!.find("[data-time]").text()).toBe("11:00");
-    expect(group.find("i").classes()).toContain("fa-futbol");
+    expect(group.find("[data-icon]").attributes("data-icon")).toBe(
+      "feature.ball"
+    );
   });
 
   it("CARD-11: no features, null or a non-list shows no chip row and doesn't throw", () => {
@@ -498,19 +500,19 @@ describe("TimeCarousel slot action", () => {
       [
         slot(1, 1, 10, [], null, { requestStatusForCurrentUser: "pending" }),
         "Awaiting approval",
-        "fa-user-clock",
+        "awaiting",
       ],
       [
         slot(1, 1, 10, [], null, { requestStatusForCurrentUser: "denied" }),
         "Not accepted",
-        "fa-circle-xmark",
+        "declined",
       ],
-      [full(), "Game is full", "fa-users-slash"],
+      [full(), "Game is full", "full"],
     ] as const;
     for (const [timeslot, text, icon] of cases) {
       const w = mountStrip([timeslot]);
       expect(line(w).text()).toBe(text);
-      expect(line(w).find(`i.${icon}`).exists()).toBe(true);
+      expect(line(w).find(`[data-icon="${icon}"]`).exists()).toBe(true);
       expect(press(w).exists()).toBe(false);
       expect(line(w).attributes("aria-hidden")).toBeUndefined();
       w.unmount();
@@ -617,7 +619,7 @@ describe("TimeCarousel slot action", () => {
     const w = mountStrip([joinable(6)]);
     await hold(w);
     expect(line(w).text()).toBe("Joining…");
-    expect(line(w).find("i.fa-spinner").exists()).toBe(true);
+    expect(line(w).find('[data-icon="spinner"]').exists()).toBe(true);
     expect(press(w).attributes("aria-disabled")).toBe("true");
     await fire(press(w).element, "pointerdown");
     vi.advanceTimersByTime(2000);
@@ -705,7 +707,7 @@ describe("TimeCarousel slot action", () => {
     await nextTick();
     expect(wash.classes()).toContain("hold-wash--active");
     expect(line(w).text()).toBe("Joining…");
-    expect(line(w).find("i.fa-spinner").exists()).toBe(true);
+    expect(line(w).find('[data-icon="spinner"]').exists()).toBe(true);
 
     // Letting go after the full second changes nothing.
     await fire(press(w).element, "pointerup");
@@ -754,7 +756,7 @@ describe("TimeCarousel slot action", () => {
 
     expect(veil.classes()).toContain("hold-wash--active");
     expect(veil.text()).toContain("Leaving…");
-    expect(veil.find("i.fa-spinner").exists()).toBe(true);
+    expect(veil.find('[data-icon="spinner"]').exists()).toBe(true);
     expect(veil.text()).not.toContain("Keep holding");
 
     await fire(press(w).element, "pointerup");
@@ -973,7 +975,7 @@ describe("TimeCarousel swipe", () => {
 
     await swipeTo(1);
     expect(line(w, 1).text()).toBe("Hold to join");
-    expect(line(w, 1).find("i.fa-spinner").exists()).toBe(false);
+    expect(line(w, 1).find('[data-icon="spinner"]').exists()).toBe(false);
     expect(line(w, 1).find(".slot-shimmer").exists()).toBe(false);
     expect(press(w).attributes("aria-disabled")).toBe("true");
     await fire(press(w).element, "pointerdown");
@@ -1006,7 +1008,7 @@ describe("TimeCarousel swipe", () => {
 
     // The other card shows its own line and no spinner, but can't be held.
     expect(line(second, 0).text()).toBe("Hold to join");
-    expect(line(second, 0).find("i.fa-spinner").exists()).toBe(false);
+    expect(line(second, 0).find('[data-icon="spinner"]').exists()).toBe(false);
     expect(second.find(".slot-press").attributes("aria-disabled")).toBe("true");
     await fire(second.find(".slot-press").element, "pointerdown");
     vi.advanceTimersByTime(2000);

@@ -33,9 +33,9 @@
         @click.stop="show(entry.player, $event)"
       >
         <span v-if="entry.initial" aria-hidden="true">{{ entry.initial }}</span>
-        <i
+        <AppIcon
+          name="user"
           v-else
-          class="fa-solid fa-user"
           style="font-size: 0.6rem"
           aria-hidden="true"
         />
@@ -62,6 +62,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, useTemplateRef } from "vue";
 import { useElementSize } from "@vueuse/core";
 import type { PlayerSummary } from "@football/shared";

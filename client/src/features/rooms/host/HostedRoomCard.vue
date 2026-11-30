@@ -8,8 +8,9 @@
         <div
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50"
         >
-          <i
-            class="fa-solid fa-door-open text-primary-400"
+          <AppIcon
+            name="room"
+            class="text-primary-400"
             style="font-size: 0.7rem"
           />
         </div>
@@ -30,7 +31,7 @@
           class="flex items-center !gap-1.5 rounded-full border border-amber-200 bg-amber-50 !px-2.5 !py-1 text-xs font-semibold text-amber-600 transition-colors hover:bg-amber-100 cursor-pointer outline-none"
           @click.stop="drawerVisible = true"
         >
-          <i class="fa-solid fa-user-clock" style="font-size: 0.6rem" />
+          <AppIcon name="awaiting" style="font-size: 0.6rem" />
           {{ room.pendingRequestCount }}
           {{ room.pendingRequestCount === 1 ? "request" : "requests" }}
         </button>
@@ -45,7 +46,7 @@
           "
           @click.stop="chatOpen = !chatOpen"
         >
-          <i class="fa-solid fa-comment" style="font-size: 0.75rem" />
+          <AppIcon name="comment" style="font-size: 0.75rem" />
         </button>
 
         <span
@@ -101,7 +102,7 @@
         class="flex w-full cursor-pointer items-center justify-center !gap-2 border-none bg-transparent !py-2.5 text-[11px] font-semibold text-primary-500 transition-colors hover:bg-surface-50"
         @click="drawerVisible = true"
       >
-        <i class="fa-solid fa-sliders" style="font-size: 0.5rem" />
+        <AppIcon name="options" style="font-size: 0.5rem" />
         Manage
       </button>
     </div>
@@ -115,6 +116,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { ref, computed } from "vue";
 import type { EnabledDaySummary, HostedRoomResponse } from "@football/shared";
 import ManageSlotsDrawer from "./ManageSlotsDrawer.vue";

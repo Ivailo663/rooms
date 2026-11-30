@@ -7,7 +7,7 @@
       :to="{ name: 'settings' }"
       class="flex items-center !gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-surface-400 transition-colors hover:text-primary-500 cursor-pointer outline-none"
     >
-      <i class="fa-solid fa-sliders" style="font-size: 0.55rem" />
+      <AppIcon name="options" style="font-size: 0.55rem" />
       Settings
     </RouterLink>
 
@@ -22,10 +22,7 @@
       "
       :title="indicator.title"
     >
-      <i
-        :class="['fa-solid', indicator.icon]"
-        style="font-size: 0.6rem"
-      />
+      <AppIcon :name="indicator.icon" style="font-size: 0.6rem" />
       {{ indicator.label }}
       <span class="opacity-60">{{ indicator.on ? "on" : "off" }}</span>
     </span>
@@ -33,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import { useGetTenantSettings } from "@/features/settings/composables/queries";
@@ -52,7 +50,7 @@ const indicators = computed(() => {
     {
       key: "autoRedistribute",
       label: "Auto-redistribute",
-      icon: "fa-shuffle",
+      icon: "redistribute" as const,
       on: !!settings.autoRedistribute,
       onClass: "border border-violet-200 bg-violet-50 text-violet-600",
       title: settings.autoRedistribute

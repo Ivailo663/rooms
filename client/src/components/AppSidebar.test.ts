@@ -65,7 +65,7 @@ describe("AppSidebar user section", () => {
       const link = profileLink(wrapper);
       expect(link.attributes("href")).toBe("/profiles/7");
       expect(link.text()).toContain("AP");
-      expect(link.find(".fa-user").exists()).toBe(false);
+      expect(link.find('[data-icon="user"]').exists()).toBe(false);
 
       await link.trigger("click");
       await flushPromises();

@@ -3,8 +3,9 @@
 Code: [App.vue](../../client/src/App.vue),
 [AppSidebar.vue](../../client/src/components/AppSidebar.vue).
 
-The main view stays bare and navigation lives in a drawer
-([product.md](../product.md)).
+The main view stays light ([product.md](../product.md)): a small floating
+nav at the bottom for the main places, and everything else in the sidebar,
+which is a drawer on a phone.
 
 - **NAV-01** On desktop, the sidebar starts expanded in Host view and
   collapsed in Play view. A manual toggle sticks until the view changes.
@@ -43,3 +44,36 @@ lives on the right.
 - **NAV-15** The sidebar (and the phone drawer handle) never shows on the
   sign-in screen, including in the moment after signing in, before the app
   moves to Home.
+
+## Floating nav
+
+One small nav for the main places, the same on every page and every screen
+size. The sidebar and the phone drawer stay as they are beside it.
+
+- **NAV-20** Every signed-in page shows a floating nav at the bottom centre
+  of the content area, on a phone and on desktop alike. It never shows on
+  the sign-in screen or the terms gate (NAV-15, AUTH-24). It's a rounded,
+  translucent "bubble" that floats clear of the screen's edges, over the
+  page, not a bar across the bottom. On an iPhone it stays above the home
+  indicator. On desktop it centres on the content area, not under the
+  sidebar.
+- **NAV-21** The centre button is Feed, an icon clearly bigger than the
+  others. It opens the Feed page ([FEED-01](feed.md)) and shows as the
+  current place while that page is open.
+- **NAV-22** Right of Feed is the play button, icon only.
+  - For a player it is "Play": it takes them back to playing, Home in Play
+    view (their game's hub if they have one, else the deck), from any page.
+  - For someone who manages a venue it is the Host / Play switch, with the
+    same icons and meaning as the collapsed sidebar's switch: on Home it
+    switches between Host and Play view. On any other page it takes them
+    back Home in the view they were last in, without switching: from Feed
+    after their hosted rooms, it lands on their hosted rooms.
+- **NAV-23** Nothing sits left of Feed for now. The nav centres on Feed with
+  the play button beside it, and doesn't leave an empty slot.
+- **NAV-24** Every button works by tap, with a touch target of at least
+  44px, and has an accessible name: "Feed", "Play", "Switch to Host" or
+  "Switch to Play". The current place is announced as current.
+- **NAV-25** Page content runs on under the floating nav and shows through
+  it: the deck's peeking card still runs to the screen's edge. Every page
+  that scrolls ends with enough room that its last row can scroll clear of
+  the nav, so nothing is ever stuck behind it.

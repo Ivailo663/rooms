@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="unplugin-icons/types/vue" />
 
 import type { Cap } from "./src/stores/role";
 import type RoleGate from "./src/components/RoleGate.vue";

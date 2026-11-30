@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto flex flex-col !gap-6 !py-8">
+  <div class="mx-auto flex flex-col !gap-6 !pb-24 !pt-8">
     <template v-if="loading" />
 
     <template v-else>
@@ -59,9 +59,9 @@
               suffix=" min"
               :show-buttons="true"
               button-layout="horizontal"
-              decrement-button-icon="fa-solid fa-minus"
-              increment-button-icon="fa-solid fa-plus"
-            />
+              ><template #decrementbuttonicon><AppIcon name="minus" /></template
+              ><template #incrementbuttonicon><AppIcon name="plus" /></template
+            ></InputNumber>
           </div>
 
           <div class="divide-y divide-surface-100 !py-4">
@@ -145,7 +145,7 @@
                     <div
                       class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600"
                     >
-                      <i class="fa-solid fa-user" style="font-size: 0.6rem" />
+                      <AppIcon name="user" style="font-size: 0.6rem" />
                     </div>
                     <div class="flex flex-col leading-tight">
                       <span class="text-sm text-surface-700">
@@ -181,7 +181,7 @@
                     <div
                       class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600"
                     >
-                      <i class="fa-solid fa-user" style="font-size: 0.55rem" />
+                      <AppIcon name="user" style="font-size: 0.55rem" />
                     </div>
                     <span class="text-sm text-surface-700">
                       {{ player.name }}
@@ -191,7 +191,7 @@
                     class="flex items-center justify-center rounded-full h-5 w-5 cursor-pointer border-none outline-none text-surface-300 hover:text-surface-500 hover:bg-surface-100"
                     @click="removeRequiredPlayer(player.id)"
                   >
-                    <i class="fa-solid fa-xmark" style="font-size: 0.6rem" />
+                    <AppIcon name="close" style="font-size: 0.6rem" />
                   </button>
                 </div>
               </div>
@@ -265,9 +265,9 @@
               :max="50"
               :show-buttons="true"
               button-layout="horizontal"
-              decrement-button-icon="fa-solid fa-minus"
-              increment-button-icon="fa-solid fa-plus"
-            />
+              ><template #decrementbuttonicon><AppIcon name="minus" /></template
+              ><template #incrementbuttonicon><AppIcon name="plus" /></template
+            ></InputNumber>
           </div>
 
           <div
@@ -287,9 +287,9 @@
               :max="50"
               :show-buttons="true"
               button-layout="horizontal"
-              decrement-button-icon="fa-solid fa-minus"
-              increment-button-icon="fa-solid fa-plus"
-            />
+              ><template #decrementbuttonicon><AppIcon name="minus" /></template
+              ><template #incrementbuttonicon><AppIcon name="plus" /></template
+            ></InputNumber>
           </div>
 
           <div
@@ -335,8 +335,8 @@
                 ]"
                 @click="toggleFeature(feature.label)"
               >
-                <i
-                  :class="`fa-solid ${feature.icon}`"
+                <AppIcon
+                  :name="featureIcon(feature.label, 'tag')"
                   style="font-size: 0.65rem"
                 />
                 <span class="text-sm font-medium">{{ feature.label }}</span>
@@ -350,7 +350,7 @@
                   "
                   @click.stop="removeFeature(feature.label)"
                 >
-                  <i class="fa-solid fa-xmark" style="font-size: 0.5rem" />
+                  <AppIcon name="close" style="font-size: 0.5rem" />
                 </button>
               </span>
 
@@ -372,18 +372,18 @@
                   class="flex shrink-0 items-center justify-center rounded-full bg-primary-600 text-white h-5 w-5 cursor-pointer border-none outline-none"
                   @mousedown.prevent="addFeature"
                 >
-                  <i class="fa-solid fa-check" style="font-size: 0.55rem" />
+                  <AppIcon name="check" style="font-size: 0.55rem" />
                 </button>
               </span>
               <Button
                 v-else
-                icon="fa-solid fa-plus"
                 size="small"
                 rounded
                 variant="outlined"
                 class="!cursor-pointer"
                 @click="startAddFeature"
-              />
+                ><template #icon><AppIcon name="plus" /></template
+              ></Button>
             </div>
           </div>
         </div>
@@ -393,6 +393,8 @@
 </template>
 
 <script lang="ts" setup>
+import AppIcon from "@/components/AppIcon.vue";
+import { featureIcon } from "@/features/rooms/composables/featureIcons";
 import { ref, computed, watch, nextTick } from "vue";
 import {
   InputNumber,
@@ -495,10 +497,10 @@ const defaultMinPlayers = ref(4);
 const autoRedistribute = ref(false);
 
 const builtInFeatures = [
-  { label: "ball", icon: "fa-futbol" },
-  { label: "showers", icon: "fa-shower" },
-  { label: "parking", icon: "fa-square-parking" },
-  { label: "lights", icon: "fa-sun" },
+  { label: "ball" },
+  { label: "showers" },
+  { label: "parking" },
+  { label: "lights" },
 ];
 const builtInLabels = new Set(builtInFeatures.map((f) => f.label));
 const globalFeatures = ref([...builtInFeatures]);
@@ -536,7 +538,7 @@ const toggleFeature = (label: string) => {
 const addFeature = () => {
   const label = newFeatureLabel.value.trim().toLowerCase();
   if (!label || globalFeatures.value.some((f) => f.label === label)) return;
-  globalFeatures.value.push({ label, icon: "fa-tag" });
+  globalFeatures.value.push({ label });
   enabledFeatures.value = [...enabledFeatures.value, label].sort();
   newFeatureLabel.value = "";
   addingFeature.value = false;
@@ -573,7 +575,7 @@ watch(
     enabledFeatures.value = s.defaultFeatures;
     const customFeatures = s.defaultFeatures
       .filter((label) => !builtInLabels.has(label))
-      .map((label) => ({ label, icon: "fa-tag" }));
+      .map((label) => ({ label }));
     globalFeatures.value = [...builtInFeatures, ...customFeatures];
     autoRedistribute.value = s.autoRedistribute;
 

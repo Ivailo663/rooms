@@ -5,7 +5,7 @@
     <div
       class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-500"
     >
-      <i class="fa-solid fa-user-slash" style="font-size: 0.7rem" />
+      <AppIcon name="userGone" style="font-size: 0.7rem" />
     </div>
 
     <div class="min-w-0 flex-1">
@@ -28,6 +28,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed } from "vue";
 
 const props = defineProps<{

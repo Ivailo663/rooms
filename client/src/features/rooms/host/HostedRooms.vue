@@ -3,7 +3,7 @@
     v-if="isPending"
     class="flex items-center justify-center !py-20 text-surface-400"
   >
-    <i class="fa-solid fa-spinner fa-spin !mr-2" />
+    <AppIcon name="spinner" spin class="!mr-2" />
     <span class="text-sm">Loading rooms...</span>
   </div>
 
@@ -14,23 +14,20 @@
     <div
       class="!mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-100"
     >
-      <i class="fa-solid fa-door-open text-xl text-surface-400" />
+      <AppIcon name="room" class="text-xl text-surface-400" />
     </div>
     <h3 class="!mb-1 text-base font-semibold text-surface-700">No rooms yet</h3>
     <p class="!mb-4 text-sm text-surface-400">
       Get started by creating your first room.
     </p>
-    <Button
-      label="Create a room"
-      icon="fa-solid fa-plus"
-      text
-      @click="createRoomVisible = true"
-    />
+    <Button label="Create a room" text @click="createRoomVisible = true"
+      ><template #icon><AppIcon name="plus" /></template
+    ></Button>
   </div>
 
   <div v-else class="flex h-full flex-col !gap-4">
     <RoomSettingsBar class="shrink-0" />
-    <div class="min-h-0 flex-1 overflow-y-auto !pb-6">
+    <div class="min-h-0 flex-1 overflow-y-auto !pb-24">
       <div class="grid grid-cols-1 items-start !gap-4 lg:grid-cols-2">
         <HostedRoomCard v-for="room in rooms" :key="room.id" :room="room" />
       </div>
@@ -39,6 +36,7 @@
 </template>
 
 <script lang="ts" setup>
+import AppIcon from "@/components/AppIcon.vue";
 import { onMounted, onBeforeUnmount } from "vue";
 import { Button } from "primevue";
 import { useQueryClient } from "@tanstack/vue-query";

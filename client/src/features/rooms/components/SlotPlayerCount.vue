@@ -3,9 +3,10 @@
     <span :class="[variant.text, gathered ? 'text-emerald-600' : variant.idle]">
       {{ count }}/{{ max }}
     </span>
-    <i
+    <AppIcon
+      name="confirmed"
       v-if="gathered"
-      class="fa-solid fa-circle-check text-emerald-500"
+      class="text-emerald-500"
       :style="{ fontSize: variant.icon }"
       :title="title"
     />
@@ -13,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed } from "vue";
 
 type Size = "sm" | "xs";

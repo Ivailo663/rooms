@@ -34,7 +34,7 @@
           <span
             class="!mt-0.5 flex items-center !gap-1.5 text-xs text-surface-400"
           >
-            <i class="fa-solid fa-location-dot" style="font-size: 0.5rem" />
+            <AppIcon name="location" style="font-size: 0.5rem" />
             <span class="truncate">
               {{ room.address || "Location not set" }}
             </span>
@@ -88,7 +88,7 @@
           v-else
           class="!mt-5 flex min-h-0 flex-1 flex-col items-center justify-center !gap-2 rounded-2xl border border-surface-100 bg-surface-50/60 !p-4"
         >
-          <i class="fa-solid fa-calendar-xmark text-2xl text-surface-200" />
+          <AppIcon name="calendarOff" class="text-2xl text-surface-200" />
           <span class="text-sm text-surface-300">No time slots</span>
         </div>
       </div>
@@ -97,6 +97,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { ref, computed } from "vue";
 import { useElementSize } from "@vueuse/core";
 import { useAuthStore } from "@/stores/auth";

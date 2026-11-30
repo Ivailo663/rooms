@@ -16,10 +16,7 @@
     class="relative !mx-auto w-fit flex items-center overflow-hidden rounded-2xl border border-surface-200/40 bg-white/70 shadow-sm backdrop-blur-xl transition-[box-shadow,border-color] duration-300 ease-out focus-within:border-primary-300/50 focus-within:shadow-md motion-reduce:transition-none"
   >
     <!-- <div class="flex items-center">
-          <i
-            class="fa-solid fa-magnifying-glass !ml-4 text-surface-300"
-            style="font-size: 0.75rem"
-          />
+          <AppIcon name="search" class="!ml-4 text-surface-300" style="font-size: 0.75rem" />
           <InputText
             :model-value="search"
             placeholder="Search rooms..."
@@ -29,10 +26,7 @@
           <div
             class="flex items-center !gap-1.5 !mr-3 rounded-lg bg-primary-50/60 !px-2 !py-1"
           >
-            <i
-              class="fa-solid fa-wand-magic-sparkles text-primary-400"
-              style="font-size: 0.55rem"
-            />
+            <AppIcon name="ai" class="text-primary-400" style="font-size: 0.55rem" />
             <span class="text-xs font-medium text-primary-500">AI</span>
           </div>
         </div> -->

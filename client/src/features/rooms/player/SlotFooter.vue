@@ -24,13 +24,15 @@
       v-else-if="state === 'cantLeave' && label"
       class="flex items-center !gap-1.5 text-sm text-surface-400"
     >
-      <i v-if="icon" :class="`fa-solid ${icon}`" style="font-size: 0.65rem" />
+      <AppIcon v-if="icon" :name="icon" style="font-size: 0.65rem" />
       {{ label }}
     </span>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { IconName } from "@/icons";
+import AppIcon from "@/components/AppIcon.vue";
 import { useId, watch } from "vue";
 import { useHoldPress } from "../composables/useHoldPress";
 
@@ -43,7 +45,7 @@ const props = defineProps<{
   state: "leave" | "cantLeave";
   pending?: boolean;
   label?: string;
-  icon?: string;
+  icon?: IconName;
 }>();
 
 const emit = defineEmits<{ leave: []; holding: [boolean] }>();

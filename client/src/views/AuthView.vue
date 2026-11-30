@@ -8,7 +8,7 @@
         <div
           class="!mx-auto !mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-500 shadow-lg shadow-primary-200/60"
         >
-          <i class="fa-solid fa-grip text-white" style="font-size: 1.1rem" />
+          <AppIcon name="brand" class="text-white" style="font-size: 1.1rem" />
         </div>
         <h1 class="text-2xl font-bold tracking-tight text-surface-900">
           Rooms
@@ -30,7 +30,7 @@
               <label
                 class="flex items-center !gap-1.5 text-xs font-semibold uppercase tracking-widest text-surface-400"
               >
-                <i class="fa-solid fa-envelope" style="font-size: 0.65rem" />
+                <AppIcon name="email" style="font-size: 0.65rem" />
                 Email
               </label>
               <InputText
@@ -44,7 +44,7 @@
               <label
                 class="flex items-center !gap-1.5 text-xs font-semibold uppercase tracking-widest text-surface-400"
               >
-                <i class="fa-solid fa-lock" style="font-size: 0.65rem" />
+                <AppIcon name="lock" style="font-size: 0.65rem" />
                 Password
               </label>
               <Password
@@ -66,14 +66,15 @@
 
             <Button
               :label="isLogin ? 'Sign in' : 'Create account'"
-              :icon="
-                isLogin ? 'fa-solid fa-right-to-bracket' : 'fa-solid fa-user'
-              "
               :loading="isLoading"
               :disabled="!isLogin && !acceptTerms"
               class="w-full"
               @click="handleSubmit"
-            />
+            >
+              <template #icon>
+                <AppIcon :name="isLogin ? 'signIn' : 'user'" />
+              </template>
+            </Button>
 
             <div class="text-center">
               <Button
@@ -95,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { ref } from "vue";
 import { Button, Card, InputText, Password } from "primevue";
 import { useAuthStore } from "@/stores/auth";

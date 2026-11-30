@@ -57,10 +57,9 @@
         v-else-if="broken || isError"
         class="absolute inset-0 flex items-center justify-center"
       >
-        <i
-          class="fa-solid text-3xl text-white/40"
-          :class="item.kind === 'video' ? 'fa-film' : 'fa-image'"
-          aria-hidden="true"
+        <AppIcon
+          :name="item.kind === 'video' ? 'video' : 'image'"
+          class="text-3xl text-white/40"
         />
         <span class="sr-only">
           {{ item.kind === "video" ? "Clip" : "Photo" }} couldn't be shown
@@ -83,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, ref, useTemplateRef, watch } from "vue";
 import type { MediaItem } from "@football/shared";
 import { useMediaUrl } from "../composables/queries";

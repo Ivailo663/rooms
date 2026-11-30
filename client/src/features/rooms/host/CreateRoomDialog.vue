@@ -10,8 +10,9 @@
         <div
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50"
         >
-          <i
-            class="fa-solid fa-grip text-primary-500"
+          <AppIcon
+            name="brand"
+            class="text-primary-500"
             style="font-size: 0.9rem"
           />
         </div>
@@ -29,7 +30,7 @@
         <label
           class="flex items-center !gap-1.5 text-xs font-semibold uppercase tracking-widest text-surface-400"
         >
-          <i class="fa-solid fa-tag" style="font-size: 0.6rem" />
+          <AppIcon name="tag" style="font-size: 0.6rem" />
           Room name
         </label>
         <InputText
@@ -45,7 +46,7 @@
         <label
           class="flex items-center !gap-1.5 text-xs font-semibold uppercase tracking-widest text-surface-400"
         >
-          <i class="fa-solid fa-euro-sign" style="font-size: 0.6rem" />
+          <AppIcon name="euro" style="font-size: 0.6rem" />
           Price
         </label>
         <InputNumber
@@ -62,7 +63,7 @@
         <label
           class="flex items-center !gap-1.5 text-xs font-semibold uppercase tracking-widest text-surface-400"
         >
-          <i class="fa-solid fa-bars" style="font-size: 0.6rem" />
+          <AppIcon name="description" style="font-size: 0.6rem" />
           Description
         </label>
         <Textarea
@@ -82,16 +83,19 @@
           label="Cancel"
           severity="secondary"
           outlined
-          icon="fa-solid fa-xmark"
           @click="handleCancel"
-        />
-        <Button label="Create room" icon="fa-solid fa-check" @click="handleSave" />
+          ><template #icon><AppIcon name="close" /></template
+        ></Button>
+        <Button label="Create room" @click="handleSave"
+          ><template #icon><AppIcon name="check" /></template
+        ></Button>
       </div>
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, ref, watch } from "vue";
 import { Button, InputText, InputNumber, Textarea, Dialog } from "primevue";
 

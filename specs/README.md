@@ -58,7 +58,8 @@ Each criterion is one bullet that starts with a bold id:
 | CARD | [ui/playable-room-card.md](ui/playable-room-card.md) | Player browse card |
 | HCARD | [ui/hosted-room-card.md](ui/hosted-room-card.md) | Host dashboard room card |
 | HEAD | [ui/browse-header.md](ui/browse-header.md) | The browse island: day selector and the way back to a game |
-| NAV | [ui/navigation.md](ui/navigation.md) | Sidebar and mobile drawer |
+| FEED | [ui/feed.md](ui/feed.md) | The feed: players' photos and clips (placeholder page for now) |
+| NAV | [ui/navigation.md](ui/navigation.md) | Sidebar, mobile drawer and the floating nav |
 | APP | [native-app.md](native-app.md) | iOS and Android apps built with Capacitor |
 
 Terms used everywhere are defined in [glossary.md](glossary.md). What the

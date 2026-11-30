@@ -1,4 +1,5 @@
 import type { PlayableRoomResponse } from "@football/shared";
+import type { IconName } from "@/icons";
 import {
   getSlotJoinability,
   getSlotLeavability,
@@ -10,12 +11,12 @@ type Slot = PlayableRoomResponse["timeslots"][number];
 export type TileAction = {
   state: "join" | "leave" | "awaiting" | "declined" | "cantJoin" | "cantLeave";
   label?: string;
-  icon?: string;
+  icon?: IconName;
 };
 
-const STATUS_ICON: Partial<Record<TileAction["state"], string>> = {
-  awaiting: "fa-user-clock",
-  declined: "fa-circle-xmark",
+const STATUS_ICON: Partial<Record<TileAction["state"], IconName>> = {
+  awaiting: "awaiting",
+  declined: "declined",
 };
 
 // What holding a tile does for this user. A seat held wins, then a request in
@@ -58,7 +59,7 @@ export const getSlotAction = (
 export const tileBottomText = (
   action: TileAction,
   { pending, releasedEarly }: { pending: boolean; releasedEarly: boolean }
-): { text: string; icon?: string } => {
+): { text: string; icon?: IconName } => {
   const icon = action.icon ?? STATUS_ICON[action.state];
 
   if (pending) {

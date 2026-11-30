@@ -12,12 +12,13 @@
       data-back
       @click="goBack"
     >
-      <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true" />
+      <AppIcon name="back" class="text-sm" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { useRouter } from "vue-router";
 import { hasInAppHistory } from "@/composables/edgeGestures";
 

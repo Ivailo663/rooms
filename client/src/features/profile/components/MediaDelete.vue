@@ -23,8 +23,8 @@
           size === 'viewer' ? 'h-10 w-10 bg-white/15' : 'h-7 w-7 bg-black/45'
         "
       >
-        <i
-          class="fa-solid fa-trash-can"
+        <AppIcon
+          name="delete"
           :class="size === 'viewer' ? 'text-sm' : 'text-[11px]'"
           aria-hidden="true"
         />
@@ -66,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, nextTick, ref, useTemplateRef, watch } from "vue";
 import { Button } from "primevue";
 import type { MediaItem } from "@football/shared";

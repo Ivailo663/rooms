@@ -14,8 +14,9 @@
         <div
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50"
         >
-          <i
-            class="fa-solid fa-sliders text-primary-500"
+          <AppIcon
+            name="options"
+            class="text-primary-500"
             style="font-size: 0.85rem"
           />
         </div>
@@ -33,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, onMounted, onBeforeUnmount } from "vue";
 import { Drawer } from "primevue";
 import { useQueryClient } from "@tanstack/vue-query";

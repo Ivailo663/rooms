@@ -29,21 +29,21 @@ describe("tileBottomText", () => {
   it("CARD-32: awaiting and declined have fixed words and icons", () => {
     expect(tileBottomText({ state: "awaiting" }, idle)).toEqual({
       text: "Awaiting approval",
-      icon: "fa-user-clock",
+      icon: "awaiting",
     });
     expect(tileBottomText({ state: "declined" }, idle)).toEqual({
       text: "Not accepted",
-      icon: "fa-circle-xmark",
+      icon: "declined",
     });
   });
 
   it("CARD-32: a status line carries its own label and icon, join and leave have none", () => {
     expect(
       tileBottomText(
-        { state: "cantLeave", label: "Roster locked", icon: "fa-lock" },
+        { state: "cantLeave", label: "Roster locked", icon: "lock" },
         idle
       )
-    ).toEqual({ text: "Roster locked", icon: "fa-lock" });
+    ).toEqual({ text: "Roster locked", icon: "lock" });
     expect(tileBottomText({ state: "cantJoin" }, idle).text).toBe("");
     expect(tileBottomText({ state: "join" }, idle).icon).toBeUndefined();
   });

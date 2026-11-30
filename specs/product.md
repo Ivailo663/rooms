@@ -37,8 +37,9 @@ ranklist, media, and a way to request a player for a game
   per hour, across every venue.
 - **The operator sets policy, the host runs the slot.** Tenant-wide rules live
   in tenant settings. Capacity, price and minimums live on each slot.
-- **Mobile first, next to the pitch.** The main view stays bare, and
-  navigation lives in a drawer.
+- **Mobile first, next to the pitch.** The main view stays light: one small
+  floating nav at the bottom for the main places, and everything else in a
+  drawer.
 - **Simple over clever.** Nothing gets built for a situation the product
   doesn't have yet.
 

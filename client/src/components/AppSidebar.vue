@@ -18,7 +18,11 @@
           <div
             class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-500"
           >
-            <i class="fa-solid fa-grip text-white" style="font-size: 0.7rem" />
+            <AppIcon
+              name="brand"
+              class="text-white"
+              style="font-size: 0.7rem"
+            />
           </div>
           <span
             v-if="!collapsed"
@@ -30,13 +34,16 @@
         <Button
           v-if="!collapsed"
           ref="closeButton"
-          :icon="isMobile ? 'fa-solid fa-xmark' : 'fa-solid fa-chevron-left'"
           :aria-label="isMobile ? 'Close menu' : 'Collapse sidebar'"
           severity="secondary"
           text
           size="small"
           @click="expanded = false"
-        />
+        >
+          <template #icon>
+            <AppIcon :name="isMobile ? 'close' : 'collapse'" />
+          </template>
+        </Button>
       </div>
 
       <!-- Navigation -->
@@ -50,10 +57,7 @@
           exact-active-class="!bg-primary-50 !text-primary-600"
           @click="isMobile && (expanded = false)"
         >
-          <i
-            :class="['w-4 text-center', item.icon]"
-            style="font-size: 0.8rem"
-          />
+          <AppIcon :name="item.icon" style="font-size: 0.8rem" />
           <span v-if="!collapsed">{{ item.label }}</span>
         </router-link>
       </nav>
@@ -68,12 +72,12 @@
         >
           <Button
             v-if="showCreateButton"
-            icon="fa-solid fa-plus"
             :label="collapsed ? undefined : 'Create room'"
             :size="collapsed ? 'small' : undefined"
             :class="collapsed ? '' : 'w-full'"
             @click="createRoomVisible = true"
-          />
+            ><template #icon><AppIcon name="plus" /></template
+          ></Button>
           <SelectButton
             v-if="!collapsed"
             :model-value="roomView"
@@ -89,11 +93,6 @@
             v-tooltip.right="
               roomView === RoomView.Host ? 'Switch to Play' : 'Switch to Host'
             "
-            :icon="
-              roomView === RoomView.Host
-                ? 'fa-solid fa-eye'
-                : 'fa-solid fa-gamepad'
-            "
             size="small"
             variant="outlined"
             class="w-full"
@@ -101,7 +100,13 @@
               roomView =
                 roomView === RoomView.Host ? RoomView.Play : RoomView.Host
             "
-          />
+          >
+            <template #icon>
+              <AppIcon
+                :name="roomView === RoomView.Host ? 'switchToPlay' : 'play'"
+              />
+            </template>
+          </Button>
         </div>
       </RoleGate>
 
@@ -142,14 +147,14 @@
           />
         </router-link>
         <Button
-          icon="fa-solid fa-right-from-bracket"
           :label="collapsed ? undefined : 'Sign out'"
           severity="secondary"
           text
           size="small"
           :class="collapsed ? '' : 'w-full'"
           @click="handleLogout"
-        />
+          ><template #icon><AppIcon name="signOut" /></template
+        ></Button>
       </div>
 
       <!-- Collapse toggle (desktop only) -->
@@ -158,7 +163,7 @@
         class="flex w-full items-center justify-center rounded-lg !py-1.5 text-surface-400 hover:bg-surface-50 hover:text-surface-600 cursor-pointer border-none outline-none bg-transparent transition-colors"
         @click="expanded = true"
       >
-        <i class="fa-solid fa-chevron-right" style="font-size: 0.65rem" />
+        <AppIcon name="expand" style="font-size: 0.65rem" />
       </button>
     </aside>
   </div>
@@ -184,6 +189,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { RouterLink, useRouter } from "vue-router";
 import { computed, nextTick, useTemplateRef } from "vue";
 import { Button, SelectButton } from "primevue";
@@ -295,13 +301,13 @@ const items = computed(() =>
   [
     {
       label: "Home",
-      icon: "fa-solid fa-house",
+      icon: "home" as const,
       route: { name: "home" },
       visible: true,
     },
     {
       label: "Settings",
-      icon: "fa-solid fa-gear",
+      icon: "settings" as const,
       route: { name: "settings" },
       visible: roleStore.managesVenue,
     },

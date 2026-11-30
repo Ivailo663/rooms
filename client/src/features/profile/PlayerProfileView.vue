@@ -1,8 +1,7 @@
 <template>
-  <!-- Bottom room of its own on a phone: there App's content area has none
-       (it keeps the deck edge to edge), and the page's last row shouldn't sit
-       on the edge. Wider screens get App's padding. -->
-  <div class="!mx-auto flex w-full max-w-3xl flex-col !pb-6 md:!pb-0">
+  <!-- Bottom room for the floating nav, so the last row scrolls clear of it
+       (NAV-25). -->
+  <div class="!mx-auto flex w-full max-w-3xl flex-col !pb-24">
     <BackButton />
 
     <!-- PROF-29: an id that isn't a number never reaches the server. -->
@@ -11,7 +10,7 @@
       class="flex flex-col items-center !gap-3 !pt-16 text-center"
       data-not-found
     >
-      <i class="fa-solid fa-user-slash text-3xl text-surface-200" />
+      <AppIcon name="userGone" class="text-3xl text-surface-200" />
       <h1 class="text-base font-semibold text-surface-700">Player not found</h1>
       <RouterLink
         :to="{ name: 'home' }"
@@ -69,11 +68,7 @@
               :key="item.icon"
               class="flex items-center !gap-1 not-last:after:-ml-1 not-last:after:content-[',']"
             >
-              <i
-                :class="item.icon"
-                class="text-surface-400"
-                aria-hidden="true"
-              />
+              <AppIcon :name="item.icon" class="text-surface-400" />
               {{ item.text }}
             </li>
           </ul>
@@ -102,12 +97,12 @@
             />
             <Button
               label="Add"
-              icon="fa-solid fa-plus"
               size="small"
               severity="secondary"
               data-add-media
               @click="picker?.click()"
-            />
+              ><template #icon><AppIcon name="plus" /></template
+            ></Button>
             <!-- PROF-60: photos and clips. -->
             <input
               ref="picker"
@@ -185,7 +180,6 @@
           <Button
             v-else
             key="close"
-            icon="fa-solid fa-xmark"
             aria-label="Close"
             severity="secondary"
             text
@@ -193,7 +187,8 @@
             size="small"
             data-close
             @click="closeCallback"
-          />
+            ><template #icon><AppIcon name="close" /></template
+          ></Button>
         </Transition>
       </template>
       <ProfileEditForm ref="editForm" />
@@ -202,6 +197,8 @@
 </template>
 
 <script setup lang="ts">
+import type { IconName } from "@/icons";
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, ref, useTemplateRef } from "vue";
 import { useIsPhone } from "@/composables/useIsPhone";
 import { Button, Dialog } from "primevue";
@@ -265,13 +262,16 @@ const onPick = () => {
 const meta = computed(() => {
   if (!profile.value) return [];
   const { position, city, created_at } = profile.value;
-  return [
-    { icon: "fa-solid fa-shirt", text: positionLabel(position) },
-    { icon: "fa-solid fa-location-dot", text: city },
+  const items: { icon: IconName; text: string | null | undefined }[] = [
+    { icon: "position", text: positionLabel(position) },
+    { icon: "location", text: city },
     {
-      icon: "fa-solid fa-calendar",
+      icon: "calendar",
       text: `Member since ${memberSince(created_at)}`,
     },
-  ].filter((item): item is { icon: string; text: string } => !!item.text);
+  ];
+  return items.filter(
+    (item): item is { icon: IconName; text: string } => !!item.text
+  );
 });
 </script>

@@ -102,13 +102,21 @@ onBeforeUnmount(() =>
   display: none;
 }
 
+/* The floating nav sits over the bottom of the deck (NAV-25). A card stops
+   5.5rem short of the deck's bottom, so the nav covers the next card's peek
+   and not this card's last line; the last card gets the same room after it so
+   it can scroll clear. The deck itself still runs edge to edge. */
 .deck-item {
   scroll-snap-align: start;
-  height: calc(100% - 3rem);
+  height: calc(100% - 5.5rem);
   /* The least a card can be and still hold a tight header, the picker's floor
      and a declined slot's note under it (338px, see headerSize). On a screen
      shorter than that the card keeps this height and the deck scrolls to its
      bottom rather than the parts overlapping (CARD-06). */
   min-height: 21.25rem;
+}
+
+.deck-item:last-child {
+  margin-bottom: 4.5rem;
 }
 </style>

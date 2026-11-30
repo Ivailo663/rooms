@@ -9,8 +9,8 @@
   >
     <div class="flex items-center justify-between !mb-2">
       <div class="flex items-center !gap-1.5">
-        <i
-          class="fa-solid fa-users"
+        <AppIcon
+          name="players"
           :class="hasQuorum ? 'text-emerald-500' : 'text-surface-400'"
           style="font-size: 0.55rem"
         />
@@ -42,14 +42,8 @@
         />
       </div>
 
-      <p v-if="!info.count" class="text-xs text-surface-300">
-        No players yet
-      </p>
-      <SlotAvatars
-        v-else
-        :players="players"
-        :current-user-id="currentUserId"
-      />
+      <p v-if="!info.count" class="text-xs text-surface-300">No players yet</p>
+      <SlotAvatars v-else :players="players" :current-user-id="currentUserId" />
     </template>
 
     <p v-else class="text-sm font-medium text-surface-300">&mdash;</p>
@@ -57,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed } from "vue";
 import type { PlayerSummary } from "@football/shared";
 import SlotPlayerCount from "../../components/SlotPlayerCount.vue";

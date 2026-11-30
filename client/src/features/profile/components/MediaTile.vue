@@ -30,17 +30,19 @@
         v-else-if="broken || isError"
         class="flex h-full w-full items-center justify-center"
       >
-        <i
-          class="fa-solid fa-image text-xl text-surface-300"
+        <AppIcon
+          name="image"
+          class="text-xl text-surface-300"
           aria-hidden="true"
         />
         <span class="sr-only">Photo couldn't be shown</span>
       </span>
       <!-- PROF-72: a clip is its still frame plus this mark, top left, as
            the delete button holds the other corner on your own tiles. -->
-      <i
+      <AppIcon
+        name="playMedia"
         v-if="item.kind === 'video'"
-        class="fa-solid fa-play absolute left-2 top-2 text-xs text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]"
+        class="absolute left-2 top-2 text-xs text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]"
         aria-hidden="true"
         data-play-mark
       />
@@ -51,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, ref, useTemplateRef } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useIntersectionObserver } from "@vueuse/core";

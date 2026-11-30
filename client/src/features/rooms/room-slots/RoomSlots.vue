@@ -10,7 +10,7 @@
             <p
               class="flex items-center !gap-1.5 text-[11px] font-medium tracking-wide text-surface-400/80"
             >
-              <i class="fa-solid fa-calendar" style="font-size: 0.6rem" />
+              <AppIcon name="calendar" style="font-size: 0.6rem" />
               Day
             </p>
 
@@ -44,10 +44,7 @@
                       title="Requests awaiting action"
                       class="absolute -top-[7px] -right-[9px] flex h-3 w-3 items-center justify-center rounded-full bg-amber-100 text-amber-600"
                     >
-                      <i
-                        class="fa-solid fa-user-clock"
-                        style="font-size: 0.4rem"
-                      />
+                      <AppIcon name="awaiting" style="font-size: 0.4rem" />
                     </span>
                   </span>
                 </template>
@@ -61,28 +58,24 @@
               <p
                 class="flex items-center !gap-1.5 text-[11px] font-medium tracking-wide text-surface-400/80"
               >
-                <i class="fa-solid fa-clock" style="font-size: 0.6rem" />
+                <AppIcon name="clock" style="font-size: 0.6rem" />
                 Time slots
               </p>
 
               <div class="shrink-0">
                 <Button
                   :label="newTimeslot ? newTimeslot.name : 'Pick hour'"
-                  icon="fa-solid fa-plus"
                   icon-pos="left"
                   unstyled
                   class="inline-flex items-center !gap-2 !px-3 !py-1.5 rounded-lg border border-dashed border-surface-200 bg-surface-50 text-[13px] font-medium text-surface-500 cursor-pointer transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-600"
                   @click="(e: Event) => hourPopover?.toggle(e)"
-                >
+                  ><template #icon><AppIcon name="plus" /></template>
                   <template #default>
-                    <i class="fa-solid fa-plus" style="font-size: 0.5rem" />
+                    <AppIcon name="plus" style="font-size: 0.5rem" />
                     <span>{{
                       newTimeslot ? newTimeslot.name : "Pick hour"
                     }}</span>
-                    <i
-                      class="fa-solid fa-chevron-down"
-                      style="font-size: 0.45rem"
-                    />
+                    <AppIcon name="disclose" style="font-size: 0.45rem" />
                   </template>
                 </Button>
                 <Popover ref="hourPopover">
@@ -139,10 +132,7 @@
                       v-if="slot.pendingRequests.length"
                       class="flex items-center !gap-0.5 rounded-full bg-amber-100 !px-1.5 text-[9px] font-bold leading-4 text-amber-600"
                     >
-                      <i
-                        class="fa-solid fa-user-clock"
-                        style="font-size: 0.5rem"
-                      />
+                      <AppIcon name="awaiting" style="font-size: 0.5rem" />
                       {{ slot.pendingRequests.length }}
                     </span>
                   </div>
@@ -158,10 +148,11 @@
               <Tag
                 v-if="isCreating && newTimeslot"
                 :value="newTimeslot.name"
-                icon="fa-solid fa-clock"
                 rounded
                 class="!border-1 !border-dashed !border-primary-300 !bg-primary-50 !text-primary-400"
-              />
+              >
+                <template #icon><AppIcon name="clock" /></template>
+              </Tag>
             </div>
             <p
               v-if="!slots?.length"
@@ -194,18 +185,18 @@
                   label="Discard"
                   severity="secondary"
                   outlined
-                  icon="fa-solid fa-xmark"
                   size="small"
                   @click="discardNewSlot"
-                />
+                  ><template #icon><AppIcon name="close" /></template
+                ></Button>
                 <Button
                   label="Save slot"
                   severity="success"
-                  icon="fa-solid fa-check"
                   size="small"
                   :disabled="!newTimeslot || !canSubmit"
                   @click="form.handleSubmit()"
-                />
+                  ><template #icon><AppIcon name="check" /></template
+                ></Button>
               </div>
             </template>
 
@@ -220,7 +211,7 @@
                   class="self-end"
                 >
                   <template #option="{ option }">
-                    <i :class="option.icon" style="font-size: 0.8rem" />
+                    <AppIcon :name="option.icon" style="font-size: 0.8rem" />
                   </template>
                 </SelectButton>
 
@@ -259,26 +250,26 @@
                   severity="danger"
                   size="small"
                   variant="text"
-                  icon="fa-solid fa-trash"
                   @click="deleteSlot"
-                />
+                  ><template #icon><AppIcon name="delete" /></template
+                ></Button>
                 <div v-if="isDirty" class="flex !gap-2">
                   <Button
                     label="Discard"
                     severity="secondary"
                     outlined
-                    icon="fa-solid fa-rotate"
                     size="small"
                     @click="discardEdits"
-                  />
+                    ><template #icon><AppIcon name="refresh" /></template
+                  ></Button>
                   <Button
                     label="Save"
                     severity="success"
-                    icon="fa-solid fa-check"
                     size="small"
                     :disabled="!canSubmit"
                     @click="form.handleSubmit()"
-                  />
+                    ><template #icon><AppIcon name="check" /></template
+                  ></Button>
                 </div>
               </div>
 
@@ -287,8 +278,8 @@
                 :class="enabled ? 'launch-btn--stop' : 'launch-btn--go'"
                 @click="toggleLaunch"
               >
-                <i
-                  :class="enabled ? 'fa-solid fa-stop' : 'fa-solid fa-play'"
+                <AppIcon
+                  :name="enabled ? 'stop' : 'playMedia'"
                   style="font-size: 0.75rem"
                 />
                 {{ enabled ? "Stop slot" : "Launch slot" }}
@@ -300,7 +291,7 @@
                 <div
                   class="!mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface-100"
                 >
-                  <i class="fa-solid fa-clock text-xl text-surface-300" />
+                  <AppIcon name="clock" class="text-xl text-surface-300" />
                 </div>
                 <p class="!mb-1 text-sm font-medium text-surface-500">
                   No time slots yet
@@ -310,11 +301,11 @@
                 </p>
                 <Button
                   label="Create a slot"
-                  icon="fa-solid fa-plus"
                   variant="text"
                   size="small"
                   @click="isCreating = true"
-                />
+                  ><template #icon><AppIcon name="plus" /></template
+                ></Button>
               </div>
             </template>
           </div>
@@ -325,6 +316,8 @@
 </template>
 
 <script lang="ts" setup>
+import AppIcon from "@/components/AppIcon.vue";
+import type { IconName } from "@/icons";
 import { ref, computed, watch } from "vue";
 import { Button, Message, Popover, SelectButton, Tag } from "primevue";
 import { errorMessage } from "@/axios";
@@ -351,9 +344,9 @@ import { slotPlayerInfo, gatheredTitle } from "../composables/slotQuorum";
 
 const props = defineProps<{ id: number }>();
 
-const tabOptions = [
-  { value: "monitor", icon: "fa-solid fa-display" },
-  { value: "settings", icon: "fa-solid fa-sliders" },
+const tabOptions: { value: "monitor" | "settings"; icon: IconName }[] = [
+  { value: "monitor", icon: "monitor" },
+  { value: "settings", icon: "options" },
 ];
 const activeTab = ref<"monitor" | "settings">("monitor");
 
@@ -371,7 +364,7 @@ const editableHourOptions = computed(() => {
   const currentLabel = selectedSlot.value?.label;
   const used = new Set(
     slots.value?.filter((s) => s.label !== currentLabel).map((s) => s.label) ??
-      []
+      [],
   );
   return ALL_TIME_OPTIONS.filter((o) => !used.has(o.code));
 });
@@ -432,7 +425,7 @@ const playerInfo = (slot: TimeslotResponse) =>
   slotPlayerInfo(slot, liveNow(slot));
 
 const slotDotColor = (
-  slot: TimeslotResponse
+  slot: TimeslotResponse,
 ): "green" | "amber" | "gray" | "purple" | "red" => {
   if (!slot.enabled) return "gray";
   // Only within its own hour — a stale "failed" from a past occurrence reads as
@@ -450,7 +443,7 @@ const nextLabel = (slot: TimeslotResponse): string =>
 const selectedIndex = ref(0);
 const isCreating = ref(false);
 const newTimeslot = ref<{ name: string; code: string; order: number } | null>(
-  null
+  null,
 );
 const enabled = ref(false);
 const hourPopover = ref();
@@ -458,7 +451,7 @@ const hourPopover = ref();
 // ── Hour picker ──
 const pickHour = (
   opt: { name: string; code: string; order: number },
-  e: Event
+  e: Event,
 ) => {
   newTimeslot.value = opt;
   isCreating.value = true;
@@ -510,7 +503,7 @@ const form = useForm({
     } catch (error) {
       saveError.value = errorMessage(
         error,
-        "Couldn't save the slot. Try again."
+        "Couldn't save the slot. Try again.",
       );
     }
   },
@@ -551,7 +544,7 @@ watch(
       selectedIndex.value = next.length - 1;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 watch(
@@ -567,7 +560,7 @@ watch(
       enabled.value = selectedSlot.value.enabled ?? false;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const selectSlot = (index: number) => {

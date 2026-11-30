@@ -26,8 +26,9 @@
       v-else-if="isEmpty"
       class="flex flex-col items-center !gap-3 !px-4 !py-14 text-center"
     >
-      <i
-        class="fa-solid fa-camera text-2xl text-surface-200"
+      <AppIcon
+        name="camera"
+        class="text-2xl text-surface-200"
         aria-hidden="true"
       />
       <p class="text-sm text-surface-400">
@@ -50,9 +51,10 @@
           class="h-full w-full object-cover"
           :class="{ 'opacity-40': upload.error }"
         />
-        <i
+        <AppIcon
+          name="playMedia"
           v-if="upload.kind === 'video'"
-          class="fa-solid fa-play absolute left-2 top-2 text-xs text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]"
+          class="absolute left-2 top-2 text-xs text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)]"
           aria-hidden="true"
         />
         <div
@@ -117,6 +119,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, useTemplateRef } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Button } from "primevue";
