@@ -3,9 +3,7 @@
        above the card, and at full card height that half would fall outside the
        view, which clips it (CARD-37). The hub reserves the room itself rather
        than relying on whatever padding the view around it happens to have. -->
-  <div
-    class="flex h-full w-full flex-col items-center justify-around !gap-3 !pt-4"
-  >
+  <div class="flex h-full w-full flex-col items-center justify-around !gap-3">
     <!-- Multi-game switcher -->
     <div v-if="orderedGames.length > 1" class="flex items-center !gap-1.5">
       <button
