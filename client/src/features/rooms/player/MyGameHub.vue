@@ -3,7 +3,9 @@
        above the card, and at full card height that half would fall outside the
        view, which clips it (CARD-37). The hub reserves the room itself rather
        than relying on whatever padding the view around it happens to have. -->
-  <div class="flex h-full w-full flex-col items-center justify-around !gap-3">
+  <div
+    class="flex h-full w-full flex-col items-center justify-around !gap-3 !pb-20"
+  >
     <!-- Multi-game switcher -->
     <div v-if="orderedGames.length > 1" class="flex items-center !gap-1.5">
       <button
@@ -65,7 +67,7 @@
             @click="emit('browse')"
           >
             More
-            <i class="fa-solid fa-arrow-right" style="font-size: 0.6rem" />
+            <AppIcon name="forward" style="font-size: 0.6rem" />
           </button>
 
           <!-- Center: anticipation / live -->
@@ -134,10 +136,7 @@
                 {{ primaryGame.roomName }}
               </h2>
               <span class="flex items-center !gap-1.5 text-xs text-surface-400">
-                <i
-                  class="fa-solid fa-location-dot"
-                  style="font-size: 0.55rem"
-                />
+                <AppIcon name="location" style="font-size: 0.55rem" />
                 {{ primaryGame.address || "Location not set" }}
               </span>
             </div>
@@ -152,8 +151,8 @@
                 :key="feature"
                 class="inline-flex items-center !gap-1.5 rounded-full bg-surface-100 !px-3 !py-1.5 text-xs font-medium text-surface-600"
               >
-                <i
-                  :class="['fa-solid', featureIconMap[feature] ?? 'fa-circle']"
+                <AppIcon
+                  :name="featureIcon(feature)"
                   style="font-size: 0.5rem"
                 />
                 {{ feature }}
@@ -184,7 +183,7 @@
               :key="slot.timeslotId"
               class="flex items-center !gap-2 text-xs text-amber-700"
             >
-              <i class="fa-solid fa-user-clock" style="font-size: 0.6rem" />
+              <AppIcon name="awaiting" style="font-size: 0.6rem" />
               {{ slot.roomName }} · {{ shortDay(slot, now) }} {{ slot.label }} —
               awaiting approval
             </span>
@@ -208,6 +207,8 @@
 </template>
 
 <script setup lang="ts">
+import { featureIcon } from "../composables/featureIcons";
+import AppIcon from "@/components/AppIcon.vue";
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { useQueryClient } from "@tanstack/vue-query";
 import { socket } from "@/socket";
@@ -245,14 +246,6 @@ const { confirmedSlots, pendingSlots } = useGameMode();
 const now = useNow();
 
 const currentUserId = computed(() => authStore.user?.id);
-
-const featureIconMap: Record<string, string> = {
-  ball: "fa-futbol",
-  showers: "fa-shower",
-  parking: "fa-square-parking",
-  lights: "fa-sun",
-  water: "fa-bottle-water",
-};
 
 // Soonest game first (live counts as "now").
 const orderedGames = computed(() =>

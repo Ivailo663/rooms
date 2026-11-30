@@ -379,11 +379,11 @@ test("HCARD-05/HCARD-11: redistributed, panel stays scheduled, notices inside be
   await assertSingleColumn(page, card);
   await shot(card, "redistributed");
 
-  await panel.locator("button:has(.fa-xmark)").first().click();
+  await panel.locator('button:has([data-icon="close"])').first().click();
   await expect(notices).toHaveCount(1);
   await expect(panel.getByText("Elsewhere Arena")).toHaveCount(0);
   await expect(panel.getByText("Third Ground")).toBeVisible();
-  await panel.locator("button:has(.fa-xmark)").first().click();
+  await panel.locator('button:has([data-icon="close"])').first().click();
   await expect(notices).toHaveCount(0);
   await shot(card, "redistributed-dismissed");
 });
@@ -509,7 +509,7 @@ test("regressions: pending pill and Manage open the drawer, chat toggles", async
   await assertSingleColumn(page, card);
   await shot(card, "regressions-header");
 
-  await card.locator("button:has(.fa-comment)").click();
+  await card.locator('button:has([data-icon="comment"])').click();
   await shot(card, "chat-open");
   const chatPanel = card.locator("div.border-t").filter({ hasNot: page.getByText("Manage") }).first();
   await expect(chatPanel).toBeVisible();
@@ -517,7 +517,7 @@ test("regressions: pending pill and Manage open the drawer, chat toggles", async
     () => document.documentElement.scrollWidth - window.innerWidth
   );
   expect(overflow).toBeLessThanOrEqual(0);
-  await card.locator("button:has(.fa-comment)").click();
+  await card.locator('button:has([data-icon="comment"])').click();
 
   await card.getByRole("button", { name: /3 requests/ }).click();
   const drawer = page.locator(".p-drawer");

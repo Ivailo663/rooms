@@ -53,11 +53,7 @@
           class="relative inline-flex size-6 items-center justify-center rounded-full"
           :class="centered ? 'slot-chip' : 'bg-surface-900/5 text-surface-500'"
         >
-          <i
-            :class="['fa-solid', featureIconMap[feature] ?? 'fa-circle']"
-            style="font-size: 0.6rem"
-            aria-hidden="true"
-          />
+          <AppIcon :name="featureIcon(feature)" style="font-size: 0.6rem" />
           <span class="sr-only">{{ feature }}</span>
         </span>
       </span>
@@ -124,14 +120,10 @@
       :data-tone="action.state"
       :aria-hidden="holdSlotAction ? 'true' : undefined"
     >
-      <i
-        v-if="busy"
-        class="fa-solid fa-spinner fa-spin"
-        style="font-size: 0.7rem"
-      />
-      <i
+      <AppIcon v-if="busy" name="spinner" spin style="font-size: 0.7rem" />
+      <AppIcon
         v-else-if="bottomText.icon"
-        :class="`fa-solid ${bottomText.icon}`"
+        :name="bottomText.icon"
         style="font-size: 0.7rem"
       />
       <span
@@ -148,11 +140,7 @@
       :class="tileSizeClasses.marker"
       data-marker="joined"
     >
-      <i
-        class="fa-solid fa-check"
-        style="font-size: 0.5rem"
-        aria-hidden="true"
-      />
+      <AppIcon name="check" style="font-size: 0.5rem" aria-hidden="true" />
     </span>
     <span
       v-else-if="marker === 'pending'"
@@ -178,6 +166,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, ref, watch } from "vue";
 import { useIsMutating } from "@tanstack/vue-query";
 import type { PlayableRoomResponse } from "@football/shared";
@@ -191,7 +180,7 @@ import {
 import { returnToGame } from "../composables/useGameMode";
 import { useNow } from "../composables/useNow";
 import { AVATAR_SIZE, avatarCap, type TileSize } from "../composables/tileSize";
-import { featureIconMap, slotFeatures } from "../composables/featureIcons";
+import { featureIcon, slotFeatures } from "../composables/featureIcons";
 import { useHoldPress } from "../composables/useHoldPress";
 import { getSlotAction, tileBottomText } from "../composables/tileBottomText";
 import {

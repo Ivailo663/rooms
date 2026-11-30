@@ -15,6 +15,11 @@ const router = createRouter({
           component: () => import("@/views/HomeView.vue"),
         },
         {
+          path: "feed",
+          name: "feed",
+          component: () => import("@/views/FeedView.vue"),
+        },
+        {
           path: "settings",
           name: "settings",
           component: () => import("@/views/SettingsView.vue"),

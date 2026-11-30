@@ -243,7 +243,7 @@ describe("PlayerProfileView", () => {
     expect(meta.text()).toContain("Midfielder");
     expect(meta.text()).toContain("Varna");
     expect(meta.text()).toContain("Member since Mar 2025");
-    expect(meta.findAll("i")).toHaveLength(3);
+    expect(meta.findAll("[data-icon]")).toHaveLength(3);
   });
 
   it("PROF-70: shows the picture when there is one", async () => {
@@ -548,7 +548,7 @@ describe("PlayerProfileView", () => {
       expect(
         pending.find('[role="progressbar"]').attributes("aria-label")
       ).toBe("Uploading clip");
-      expect(pending.find(".fa-play").exists()).toBe(true);
+      expect(pending.find('[data-icon="playMedia"]').exists()).toBe(true);
 
       finishRead();
       await flushPromises();
@@ -1034,7 +1034,7 @@ describe("PlayerProfileView", () => {
         ).toBe("Unmute");
         expect(document.querySelector("[data-muted]")).not.toBeNull();
         expect(
-          document.querySelector("[data-mute-flash] .fa-volume-xmark")
+          document.querySelector('[data-mute-flash] [data-icon="muted"]')
         ).not.toBeNull();
         await vi.advanceTimersByTimeAsync(700);
         expect(document.querySelector("[data-mute-flash]")).toBeNull();
@@ -1047,7 +1047,7 @@ describe("PlayerProfileView", () => {
         expect(clipIn(1)!.muted).toBe(false);
         expect(document.querySelector("[data-muted]")).toBeNull();
         expect(
-          document.querySelector("[data-mute-flash] .fa-volume-high")
+          document.querySelector('[data-mute-flash] [data-icon="sound"]')
         ).not.toBeNull();
       });
 

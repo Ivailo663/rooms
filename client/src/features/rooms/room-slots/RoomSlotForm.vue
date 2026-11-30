@@ -4,8 +4,9 @@
       v-if="disabled"
       class="flex items-start !gap-2.5 rounded-lg border border-surface-200 bg-surface-50 !px-3 !py-2.5"
     >
-      <i
-        class="fa-solid fa-lock !mt-0.5 text-surface-400"
+      <AppIcon
+        name="lock"
+        class="!mt-0.5 text-surface-400"
         style="font-size: 0.7rem"
       />
       <p class="text-[11px] leading-relaxed text-surface-500">
@@ -60,7 +61,6 @@
             v-for="feature in featureChips"
             :key="feature.label"
             :label="feature.label"
-            :icon="`fa-solid ${feature.icon}`"
             size="small"
             rounded
             class="!cursor-pointer feature-chip"
@@ -76,7 +76,11 @@
                 toggleInArray(field.state.value, feature.label)
               )
             "
-          />
+          >
+            <template #icon>
+              <AppIcon :name="featureIcon(feature.label, 'tag')" />
+            </template>
+          </Button>
         </div>
       </FieldWrapper>
     </form.Field>
@@ -100,12 +104,12 @@
             :invalid="field.state.meta.errors.length > 0"
             :show-buttons="true"
             button-layout="horizontal"
-            decrement-button-icon="fa-solid fa-minus"
-            increment-button-icon="fa-solid fa-plus"
             :disabled="disabled"
             @input="(e: { value: unknown }) => field.handleChange(e.value)"
             @update:model-value="field.handleChange"
-          />
+            ><template #decrementbuttonicon><AppIcon name="minus" /></template
+            ><template #incrementbuttonicon><AppIcon name="plus" /></template
+          ></InputNumber>
           <small
             v-if="field.state.meta.errors.length"
             class="text-[11px] text-red-500"
@@ -127,12 +131,12 @@
             :invalid="field.state.meta.errors.length > 0"
             :show-buttons="true"
             button-layout="horizontal"
-            decrement-button-icon="fa-solid fa-minus"
-            increment-button-icon="fa-solid fa-plus"
             :disabled="disabled"
             @input="(e: { value: unknown }) => field.handleChange(e.value)"
             @update:model-value="field.handleChange"
-          />
+            ><template #decrementbuttonicon><AppIcon name="minus" /></template
+            ><template #incrementbuttonicon><AppIcon name="plus" /></template
+          ></InputNumber>
           <small
             v-if="field.state.meta.errors.length"
             class="text-[11px] text-red-500"
@@ -164,6 +168,8 @@
 </template>
 
 <script setup lang="ts">
+import { featureIcon } from "../composables/featureIcons";
+import AppIcon from "@/components/AppIcon.vue";
 import { computed } from "vue";
 import {
   InputNumber,
@@ -174,12 +180,7 @@ import {
 } from "primevue";
 import FieldWrapper from "./FieldWrapper.vue";
 
-const BUILTIN_FEATURES: Record<string, string> = {
-  ball: "fa-futbol",
-  showers: "fa-shower",
-  parking: "fa-square-parking",
-  lights: "fa-sun",
-};
+const BUILTIN_FEATURES = ["ball", "showers", "parking", "lights"];
 
 const props = defineProps<{
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -211,11 +212,8 @@ const validateMin = ({
 };
 
 const featureChips = computed(() => {
-  const labels = props.availableFeatures ?? Object.keys(BUILTIN_FEATURES);
-  return labels.map((label) => ({
-    label,
-    icon: BUILTIN_FEATURES[label] ?? "fa-tag",
-  }));
+  const labels = props.availableFeatures ?? BUILTIN_FEATURES;
+  return labels.map((label) => ({ label }));
 });
 
 const enabledModel = defineModel<boolean>("enabled", { required: true });

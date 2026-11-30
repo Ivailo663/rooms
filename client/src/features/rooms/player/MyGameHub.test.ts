@@ -74,6 +74,14 @@ describe("MyGameHub hand-over", () => {
   });
 });
 
+describe("MyGameHub floating nav", () => {
+  it("NAV-25: the hub keeps room at the bottom so its leave button clears the nav", () => {
+    const w = mountHub();
+
+    expect(w.get("div").classes()).toContain("!pb-20");
+  });
+});
+
 describe("MyGameHub status pill", () => {
   // jsdom does no layout, so this checks what decides the clipping rather
   // than the painted result: an absolutely positioned element is cut by any
@@ -184,11 +192,11 @@ describe("MyGameHub hold to leave", () => {
       const veil = w.get("[data-hold-wash]");
       expect(veil.classes()).toContain("hold-wash--active");
       expect(veil.text()).toContain("Leaving…");
-      expect(veil.find("i.fa-spinner").exists()).toBe(true);
+      expect(veil.find('[data-icon="spinner"]').exists()).toBe(true);
       expect(veil.text()).not.toContain("Keep holding");
       const button = w.get('button[aria-label="Leave game"]');
       expect(button.attributes("disabled")).toBeDefined();
-      expect(button.find("i").exists()).toBe(false);
+      expect(button.find("[data-icon]").exists()).toBe(false);
 
       // The call landing isn't enough: the hub still shows the old game.
       leave.mock.calls[0]![1].onSuccess?.();

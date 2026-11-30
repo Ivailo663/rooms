@@ -34,7 +34,12 @@ const mountAt = async (path: string) => {
   return mount(App, {
     global: {
       plugins: [router],
-      stubs: { AppSidebar: true, TermsGate: true, ConfirmDialog: true },
+      stubs: {
+        AppSidebar: true,
+        TermsGate: true,
+        FloatingNav: true,
+        ConfirmDialog: true,
+      },
     },
   });
 };
@@ -50,5 +55,32 @@ describe("App sidebar", () => {
     const wrapper = await mountAt("/");
 
     expect(wrapper.findComponent({ name: "AppSidebar" }).exists()).toBe(true);
+  });
+});
+
+describe("App floating nav", () => {
+  it("NAV-20: the nav shows on a signed-in page", async () => {
+    const wrapper = await mountAt("/");
+
+    expect(wrapper.findComponent({ name: "FloatingNav" }).exists()).toBe(true);
+  });
+
+  it("NAV-20: no nav on the sign-in screen", async () => {
+    const wrapper = await mountAt("/auth");
+
+    expect(wrapper.findComponent({ name: "FloatingNav" }).exists()).toBe(false);
+  });
+
+  it("NAV-20: no nav on the terms gate", async () => {
+    store.needsTerms = true;
+    try {
+      const wrapper = await mountAt("/");
+
+      expect(wrapper.findComponent({ name: "FloatingNav" }).exists()).toBe(
+        false,
+      );
+    } finally {
+      store.needsTerms = false;
+    }
   });
 });

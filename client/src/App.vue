@@ -4,7 +4,7 @@
     class="flex min-h-screen items-center justify-center bg-surface-50"
   >
     <div class="flex items-center !gap-3 text-surface-400">
-      <i class="fa-solid fa-spinner fa-spin text-xl" />
+      <AppIcon name="spinner" spin class="text-xl" />
       <span class="text-sm font-medium">Loading…</span>
     </div>
   </div>
@@ -23,11 +23,17 @@
          padding: the deck's next card peeks up and runs off the screen's edge,
          like a native app, instead of stopping short above a strip of padding.
          Only the safe area under an iPhone's home indicator is kept clear
-         (0 everywhere else). Wider screens keep the usual 16px. -->
-    <div
-      class="relative flex-1 h-[100dvh] overflow-y-auto !px-4 !pt-4 !pb-[env(safe-area-inset-bottom)] md:!pb-4"
-    >
-      <RouterView />
+         (0 everywhere else). Wider screens keep the usual 16px. The floating
+         nav sits in the column, not in the scroller, so it stays put while
+         the page scrolls under it (NAV-20, NAV-25). -->
+    <div class="relative h-[100dvh] min-w-0 flex-1">
+      <div
+        class="h-full overflow-y-auto !px-4 !pt-4 !pb-[env(safe-area-inset-bottom)] md:!pb-4"
+      >
+        <RouterView />
+      </div>
+
+      <FloatingNav v-if="authStore.user && route.name !== 'auth'" />
     </div>
   </div>
 
@@ -49,12 +55,14 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { RouterView, useRoute } from "vue-router";
 import { watch } from "vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import { useAuthStore } from "./stores/auth";
 import AppSidebar from "./components/AppSidebar.vue";
 import TermsGate from "./components/TermsGate.vue";
+import FloatingNav from "./components/FloatingNav.vue";
 import { useJoinRequestSync } from "./features/rooms/composables/useJoinRequestSync";
 import { useRoomView } from "./composables/useRoomView";
 import { menuStartsOpen, useMenuExpanded } from "./composables/useMenuExpanded";

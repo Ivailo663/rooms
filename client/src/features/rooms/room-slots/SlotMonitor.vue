@@ -59,8 +59,8 @@
             <span
               class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600"
             >
-              <i
-                class="fa-solid fa-user"
+              <AppIcon
+                name="user"
                 style="font-size: 0.6rem"
                 aria-hidden="true"
               />
@@ -86,7 +86,7 @@
         class="flex shrink-0 items-center !gap-1.5 rounded-full !px-2.5 !py-1 text-xs font-semibold tabular-nums"
         :class="counterColor"
       >
-        <i class="fa-solid fa-users" style="font-size: 0.65rem" />
+        <AppIcon name="players" style="font-size: 0.65rem" />
         {{ timeslot.players.length }}/{{ timeslot.max_players }}
       </span>
     </div>
@@ -99,7 +99,7 @@
       <p
         class="!mb-2 flex items-center !gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-amber-600"
       >
-        <i class="fa-solid fa-user-clock" style="font-size: 0.55rem" />
+        <AppIcon name="awaiting" style="font-size: 0.55rem" />
         Awaiting approval
       </p>
       <div class="flex flex-col !gap-2">
@@ -128,14 +128,14 @@
                 :disabled="isResolving(request.accountId)"
                 @click="approve(request.accountId)"
               >
-                <i class="fa-solid fa-check" style="font-size: 0.6rem" />
+                <AppIcon name="check" style="font-size: 0.6rem" />
               </button>
               <button
                 class="flex h-7 w-7 items-center justify-center rounded-lg bg-surface-50 text-surface-400 hover:bg-surface-100 hover:text-surface-600 cursor-pointer border-none outline-none disabled:opacity-40 disabled:cursor-not-allowed"
                 :disabled="isResolving(request.accountId)"
                 @click="deny(request.accountId)"
               >
-                <i class="fa-solid fa-xmark" style="font-size: 0.6rem" />
+                <AppIcon name="close" style="font-size: 0.6rem" />
               </button>
             </div>
             <button
@@ -146,7 +146,7 @@
               aria-label="Acknowledge"
               @click="acknowledge(request.accountId)"
             >
-              <i class="fa-solid fa-check-double" style="font-size: 0.6rem" />
+              <AppIcon name="checkAll" style="font-size: 0.6rem" />
             </button>
           </div>
 
@@ -154,7 +154,7 @@
             v-if="!request.valid"
             class="flex items-center !gap-1.5 text-[11px] leading-tight text-surface-400"
           >
-            <i class="fa-solid fa-calendar-xmark" style="font-size: 0.55rem" />
+            <AppIcon name="calendarOff" style="font-size: 0.55rem" />
             This player is already in another game at this hour
           </p>
         </div>
@@ -167,18 +167,19 @@
     <Button
       v-if="enabled && timeslot.players.length"
       label="Redistribute players"
-      icon="fa-solid fa-shuffle"
       severity="secondary"
       outlined
       size="small"
       class="w-full !cursor-pointer"
       :loading="redistributeMutation.isPending.value"
       @click="handleRedistribute"
-    />
+      ><template #icon><AppIcon name="redistribute" /></template
+    ></Button>
   </div>
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, ref } from "vue";
 import { Button } from "primevue";
 import { useConfirm } from "primevue/useconfirm";
@@ -197,10 +198,7 @@ import {
   useAcknowledgeJoinRequest,
 } from "../composables/queries";
 import { useRedistributionNotices } from "../composables/useRedistributionNotices";
-import {
-  isSlotLiveNow,
-  isSlotFailedNow,
-} from "../composables/isSlotLiveNow";
+import { isSlotLiveNow, isSlotFailedNow } from "../composables/isSlotLiveNow";
 import { elapsedMinutes } from "../composables/gameTime";
 
 const props = defineProps<{

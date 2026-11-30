@@ -57,10 +57,7 @@
               aria-hidden="true"
               data-mute-flash
             >
-              <i
-                class="fa-solid text-2xl"
-                :class="muted ? 'fa-volume-xmark' : 'fa-volume-high'"
-              />
+              <AppIcon :name="muted ? 'muted' : 'sound'" class="text-2xl" />
             </span>
           </Transition>
           <span
@@ -68,7 +65,7 @@
             class="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white"
             data-muted
           >
-            <i class="fa-solid fa-volume-xmark text-sm" aria-hidden="true" />
+            <AppIcon name="muted" class="text-sm" aria-hidden="true" />
             <span class="sr-only">Muted</span>
           </span>
         </template>
@@ -83,7 +80,7 @@
           <span
             class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15"
           >
-            <i class="fa-solid fa-xmark text-lg" aria-hidden="true" />
+            <AppIcon name="close" class="text-lg" aria-hidden="true" />
           </span>
         </button>
 
@@ -99,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 import { Dialog } from "primevue";
 import type { MediaItem } from "@football/shared";

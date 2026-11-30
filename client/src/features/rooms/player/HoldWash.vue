@@ -27,13 +27,14 @@
       v-else-if="action === 'leave'"
       class="flex items-center !gap-1.5 text-xs"
     >
-      <i class="fa-solid fa-spinner fa-spin" style="font-size: 0.7rem" />
+      <AppIcon name="spinner" spin style="font-size: 0.7rem" />
       Leaving…
     </span>
   </span>
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 defineProps<{
   // Join rises emerald from the bottom; leave fades the card out.
   action: "join" | "leave";

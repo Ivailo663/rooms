@@ -1,5 +1,4 @@
 import "./assets/main.css";
-import "@fortawesome/fontawesome-free/css/all.min.css";
 import { createApp } from "vue";
 import BasicWrapper from "./components/BasicWrapper.vue";
 import { createPinia } from "pinia";

@@ -28,11 +28,11 @@ describe("CARD-35: the hub footer shows a block reason as text, never a button",
     const w = render({
       state: "cantLeave",
       label: "Roster locked",
-      icon: "fa-lock",
+      icon: "lock",
     });
     expect(w.find("button").exists()).toBe(false);
     expect(w.text()).toContain("Roster locked");
-    expect(w.find("i.fa-lock").exists()).toBe(true);
+    expect(w.find('[data-icon="lock"]').exists()).toBe(true);
   });
 
   it("CARD-36: the action sits alone and centred, with no slot facts beside it", () => {
@@ -90,7 +90,7 @@ describe("CARD-35: hold to leave", () => {
   it("CARD-35: the button always reads Hold to leave, with no icon, and a short tap adds no hint", async () => {
     const w = leave();
     expect(w.get("button").text()).toBe("Hold to leave");
-    expect(w.find("button i").exists()).toBe(false);
+    expect(w.find("button [data-icon]").exists()).toBe(false);
 
     await pointer(w.get("button"), "pointerdown", 0);
     await pointer(w.get("button"), "pointerup");
@@ -144,7 +144,7 @@ describe("CARD-35: hold to leave", () => {
   it("CARD-35: in flight there is no spinner, the button is disabled and dimmed, and can't be held", async () => {
     const w = render({ state: "leave", pending: true });
     const b = w.get("button");
-    expect(b.find("i").exists()).toBe(false);
+    expect(b.find("[data-icon]").exists()).toBe(false);
     expect(b.text()).toBe("Hold to leave");
     expect(b.attributes("disabled")).toBeDefined();
     expect(b.classes()).toContain("disabled:opacity-50");

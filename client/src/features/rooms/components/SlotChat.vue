@@ -3,10 +3,7 @@
     <div
       class="flex items-center !gap-1.5 border-b border-surface-100 !px-4 !py-3"
     >
-      <i
-        class="fa-solid fa-comments text-surface-400"
-        style="font-size: 0.6rem"
-      />
+      <AppIcon name="chat" class="text-surface-400" style="font-size: 0.6rem" />
       <span
         class="text-[10px] font-semibold uppercase tracking-widest text-surface-400"
       >
@@ -21,7 +18,11 @@
       <div
         class="!mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-surface-100"
       >
-        <i class="fa-solid fa-message text-surface-300" style="font-size: 0.7rem" />
+        <AppIcon
+          name="message"
+          class="text-surface-300"
+          style="font-size: 0.7rem"
+        />
       </div>
       <p class="text-xs text-surface-300">No messages yet</p>
     </div>
@@ -35,7 +36,7 @@
         <div
           class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600"
         >
-          <i class="fa-solid fa-user" style="font-size: 0.45rem" />
+          <AppIcon name="user" style="font-size: 0.45rem" />
         </div>
         <div class="flex flex-col">
           <span class="text-[10px] font-semibold text-surface-500">You</span>
@@ -59,13 +60,14 @@
         :disabled="!message.trim()"
         @click="sendMessage"
       >
-        <i class="fa-solid fa-paper-plane" style="font-size: 0.6rem" />
+        <AppIcon name="send" style="font-size: 0.6rem" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { ref } from "vue";
 
 const message = ref("");

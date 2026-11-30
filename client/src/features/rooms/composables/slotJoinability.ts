@@ -1,5 +1,6 @@
 import type { PlayableRoomResponse, SlotStatus } from "@football/shared";
 import { dayValueOf } from "@/constants";
+import type { IconName } from "@/icons";
 import { isSlotFailedNow, isSlotLiveNow } from "./isSlotLiveNow";
 
 type Slot = PlayableRoomResponse["timeslots"][number];
@@ -20,15 +21,15 @@ export interface Joinability {
   joinable: boolean;
   reason?: JoinBlockReason;
   label?: string;
-  icon?: string;
+  icon?: IconName;
 }
 
-const BLOCK: Record<JoinBlockReason, { label: string; icon: string }> = {
-  "no-game": { label: "No game this round", icon: "fa-circle-xmark" },
-  live: { label: "Game has already started", icon: "fa-hourglass-end" },
-  closed: { label: "Joining has closed", icon: "fa-lock" },
-  full: { label: "Game is full", icon: "fa-users-slash" },
-  clash: { label: "You're in another game", icon: "fa-calendar-xmark" },
+const BLOCK: Record<JoinBlockReason, { label: string; icon: IconName }> = {
+  "no-game": { label: "No game this round", icon: "declined" },
+  live: { label: "Game has already started", icon: "ended" },
+  closed: { label: "Joining has closed", icon: "lock" },
+  full: { label: "Game is full", icon: "full" },
+  clash: { label: "You're in another game", icon: "calendarOff" },
 };
 
 // Mirrors the server's clash rule: same day, and the two 60-minute occurrence
@@ -99,7 +100,7 @@ type JoinedSlot = { day: string; start_time: number; status: SlotStatus };
 export interface Leavability {
   canLeave: boolean;
   label?: string;
-  icon?: string;
+  icon?: IconName;
 }
 
 // Whether the player can still drop out of a slot they've joined. The seat is
@@ -121,11 +122,11 @@ export const getSlotLeavability = (
     return {
       canLeave: false,
       label: "No game this round",
-      icon: "fa-circle-xmark",
+      icon: "declined",
     };
   }
   if (isSlotLiveNow(slot, now)) {
-    return { canLeave: false, label: "Game in progress", icon: "fa-futbol" };
+    return { canLeave: false, label: "Game in progress", icon: "feature.ball" };
   }
-  return { canLeave: false, label: "You're locked in", icon: "fa-lock" };
+  return { canLeave: false, label: "You're locked in", icon: "lock" };
 };

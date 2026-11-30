@@ -16,8 +16,9 @@
     <Column field="name">
       <template #header>
         <div class="flex items-center !gap-1.5">
-          <i
-            class="fa-solid fa-grip text-surface-400"
+          <AppIcon
+            name="brand"
+            class="text-surface-400"
             style="font-size: 0.7rem"
           />
           <span>Name</span>
@@ -62,8 +63,9 @@
 
           <div class="flex flex-col !gap-1">
             <div class="flex items-center !gap-1.5">
-              <i
-                class="fa-solid fa-users text-emerald-400"
+              <AppIcon
+                name="players"
+                class="text-emerald-400"
                 style="font-size: 0.6rem"
               />
               <span class="text-xs font-semibold text-surface-700">
@@ -89,8 +91,9 @@
     <Column field="price">
       <template #header>
         <div class="flex items-center !gap-1.5">
-          <i
-            class="fa-solid fa-wallet text-surface-400"
+          <AppIcon
+            name="price"
+            class="text-surface-400"
             style="font-size: 0.7rem"
           />
           <span>Price</span>
@@ -107,8 +110,9 @@
     <Column field="description">
       <template #header>
         <div class="flex items-center !gap-1.5">
-          <i
-            class="fa-solid fa-pencil text-surface-400"
+          <AppIcon
+            name="edit"
+            class="text-surface-400"
             style="font-size: 0.7rem"
           />
           <span>Description</span>
@@ -128,6 +132,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from "@/components/AppIcon.vue";
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { DataTable, Column } from "primevue";
 import type {
