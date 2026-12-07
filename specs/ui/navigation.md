@@ -13,6 +13,10 @@ which is a drawer on a phone.
   Host included, and opens only when the user opens it. Switching between
   Host and Play doesn't open it either.
 
+- **NAV-16** An address the app doesn't know (`/xyz`, `/profiles` with no
+  id) goes to Home, which shows what that user's Home shows. Never a blank
+  page.
+
 - **NAV-14** On a phone, picking "Host" or "Play" in the drawer switches the
   view and closes the drawer, as tapping a page link does. On desktop the
   sidebar stays as it is.
@@ -57,8 +61,9 @@ size. The sidebar and the phone drawer stay as they are beside it.
   page, not a bar across the bottom. On an iPhone it stays above the home
   indicator. On desktop it centres on the content area, not under the
   sidebar.
-- **NAV-21** The centre button is Feed, an icon clearly bigger than the
-  others. It opens the Feed page ([FEED-01](feed.md)) and shows as the
+- **NAV-21** The centre button is Feed, the nav's main action: a white
+  circle, clearly bigger than the other buttons, that rises out of the top
+  of the bubble with its own shadow. It opens the Feed page ([FEED-01](feed.md)) and shows as the
   current place while that page is open.
 - **NAV-22** Right of Feed is the play button, icon only.
   - For a player it is "Play": it takes them back to playing, Home in Play
@@ -73,6 +78,10 @@ size. The sidebar and the phone drawer stay as they are beside it.
 - **NAV-24** Every button works by tap, with a touch target of at least
   44px, and has an accessible name: "Feed", "Play", "Switch to Host" or
   "Switch to Play". The current place is announced as current.
+- **NAV-26** The nav's rightmost button is the player's own profile, icon
+  only, named "Your profile". It opens their `/profiles/:id`, the same page
+  the sidebar avatar opens ([PROF-26](../player-profile.md)), and shows as
+  the current place while it is open.
 - **NAV-25** Page content runs on under the floating nav and shows through
   it: the deck's peeking card still runs to the screen's edge. Every page
   that scrolls ends with enough room that its last row can scroll clear of

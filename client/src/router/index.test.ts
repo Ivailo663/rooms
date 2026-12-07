@@ -14,6 +14,7 @@ vi.mock("@/views/ProtectedLayout.vue", () => ({
   default: { template: "<router-view />" },
 }));
 vi.mock("@/views/HomeView.vue", () => Blank);
+vi.mock("@/views/FeedView.vue", () => Blank);
 vi.mock("@/features/profile/PlayerProfileView.vue", () => Blank);
 
 const { default: router } = await import("./index");
@@ -38,4 +39,15 @@ describe("router", () => {
 
     expect(router.currentRoute.value.name).toBe("home");
   });
+
+  it.each(["/xyz", "/profiles", "/settings/extra/bits"])(
+    "NAV-16: the unknown address %s goes home",
+    async (path) => {
+      await router.push("/feed");
+
+      await router.push(path);
+
+      expect(router.currentRoute.value.name).toBe("home");
+    }
+  );
 });

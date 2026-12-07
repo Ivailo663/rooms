@@ -76,8 +76,11 @@
             :size="collapsed ? 'small' : undefined"
             :class="collapsed ? '' : 'w-full'"
             @click="createRoomVisible = true"
-            ><template #icon><AppIcon name="plus" /></template
-          ></Button>
+          >
+            <template #icon>
+              <AppIcon name="plus" />
+            </template>
+          </Button>
           <SelectButton
             v-if="!collapsed"
             :model-value="roomView"
@@ -153,8 +156,11 @@
           size="small"
           :class="collapsed ? '' : 'w-full'"
           @click="handleLogout"
-          ><template #icon><AppIcon name="signOut" /></template
-        ></Button>
+        >
+          <template #icon>
+            <AppIcon name="signOut" />
+          </template>
+        </Button>
       </div>
 
       <!-- Collapse toggle (desktop only) -->
@@ -316,11 +322,12 @@ const items = computed(() =>
 
 const avatarName = computed(() => authStore.account?.name ?? "");
 
-// PROF-26. Before the account has loaded, /profile gets there once it has.
-const ownProfile = computed(() => {
-  const id = authStore.account?.id;
-  return id ? { name: "player-profile", params: { id } } : { name: "profile" };
-});
+// PROF-26. The sidebar only shows once the account has loaded (main.ts waits
+// for it), so the id is always there.
+const ownProfile = computed(() => ({
+  name: "player-profile",
+  params: { id: authStore.account?.id },
+}));
 
 const isHomeRoute = computed(() => router.currentRoute.value.name === "home");
 

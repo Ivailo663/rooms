@@ -10,6 +10,10 @@ vi.mock("@/stores/role", () => ({
   Cap: { rooms: { create: "rooms.create" } },
 }));
 
+vi.mock("@/stores/auth", () => ({
+  useAuthStore: () => ({ account: { id: 7 } }),
+}));
+
 const view = ref<RoomView>(RoomView.Play);
 vi.mock("@/composables/useRoomView", () => ({ useRoomView: () => view }));
 
@@ -33,6 +37,7 @@ const mountAt = async (path: string) => {
       { path: "/", name: "home", component: Blank },
       { path: "/feed", name: "feed", component: Blank },
       { path: "/settings", name: "settings", component: Blank },
+      { path: "/profiles/:id", name: "player-profile", component: Blank },
     ],
   });
   await router.push(path);
@@ -52,6 +57,28 @@ afterEach(() => {
 });
 
 describe("FloatingNav", () => {
+  it("NAV-26: the profile button opens your own /profiles/:id and is current there", async () => {
+    const { w, router } = await mountAt("/");
+    const profile = w.get('[aria-label="Your profile"]');
+
+    expect(profile.attributes("href")).toBe("/profiles/7");
+    expect(profile.attributes("aria-current")).toBeUndefined();
+
+    await profile.trigger("click");
+    await flushPromises();
+
+    expect(router.currentRoute.value.fullPath).toBe("/profiles/7");
+    expect(profile.attributes("aria-current")).toBe("page");
+  });
+
+  it("NAV-26: someone else's profile isn't marked current", async () => {
+    const { w } = await mountAt("/profiles/9");
+
+    expect(
+      w.get('[aria-label="Your profile"]').attributes("aria-current")
+    ).toBeUndefined();
+  });
+
   it("NAV-20: a floating bubble centred in its column and above the home indicator", async () => {
     const { w } = await mountAt("/");
     const nav = w.get("nav");
@@ -67,7 +94,7 @@ describe("FloatingNav", () => {
     expect(nav.classes().join(" ")).toContain("env(safe-area-inset-bottom)");
     const bubble = nav.get("div");
     expect(bubble.classes()).toEqual(
-      expect.arrayContaining(["rounded-full", "backdrop-blur-xl"])
+      expect.arrayContaining(["rounded-full", "backdrop-blur-2xl"])
     );
   });
 
