@@ -10,6 +10,10 @@ vi.mock("@/stores/role", () => ({
   Cap: { rooms: { create: "rooms.create" } },
 }));
 
+vi.mock("@/stores/auth", () => ({
+  useAuthStore: () => ({ account: { id: 7 } }),
+}));
+
 const view = ref<RoomView>(RoomView.Play);
 vi.mock("@/composables/useRoomView", () => ({ useRoomView: () => view }));
 
@@ -33,6 +37,7 @@ const mountAt = async (path: string) => {
       { path: "/", name: "home", component: Blank },
       { path: "/feed", name: "feed", component: Blank },
       { path: "/settings", name: "settings", component: Blank },
+      { path: "/profiles/:id", name: "player-profile", component: Blank },
     ],
   });
   await router.push(path);
@@ -52,6 +57,28 @@ afterEach(() => {
 });
 
 describe("FloatingNav", () => {
+  it("NAV-26: the profile button opens your own /profiles/:id and is current there", async () => {
+    const { w, router } = await mountAt("/");
+    const profile = w.get('[aria-label="Your profile"]');
+
+    expect(profile.attributes("href")).toBe("/profiles/7");
+    expect(profile.attributes("aria-current")).toBeUndefined();
+
+    await profile.trigger("click");
+    await flushPromises();
+
+    expect(router.currentRoute.value.fullPath).toBe("/profiles/7");
+    expect(profile.attributes("aria-current")).toBe("page");
+  });
+
+  it("NAV-26: someone else's profile isn't marked current", async () => {
+    const { w } = await mountAt("/profiles/9");
+
+    expect(
+      w.get('[aria-label="Your profile"]').attributes("aria-current")
+    ).toBeUndefined();
+  });
+
   it("NAV-20: a floating bubble centred in its column and above the home indicator", async () => {
     const { w } = await mountAt("/");
     const nav = w.get("nav");
@@ -67,17 +94,16 @@ describe("FloatingNav", () => {
     expect(nav.classes().join(" ")).toContain("env(safe-area-inset-bottom)");
     const bubble = nav.get("div");
     expect(bubble.classes()).toEqual(
-      expect.arrayContaining(["rounded-full", "backdrop-blur-xl"])
+      expect.arrayContaining(["rounded-full", "backdrop-blur-2xl"])
     );
   });
 
-  it("NAV-21: Feed is the first button, with the bigger icon, opens /feed and is current there", async () => {
+  it("NAV-21: Feed is the bigger centre button, opens /feed and is current there", async () => {
     const { w, router } = await mountAt("/");
     const feed = w.get('a[aria-label="Feed"]');
 
-    expect(w.get("nav div").element.firstElementChild).toBe(feed.element);
-    expect(feed.get("[data-icon]").classes()).toContain("text-2xl");
-    expect(w.get("button [data-icon]").classes()).not.toContain("text-2xl");
+    expect(feed.classes()).toContain("size-14");
+    expect(w.get("button").classes()).not.toContain("size-14");
     expect(feed.attributes("aria-current")).toBeUndefined();
 
     await feed.trigger("click");
@@ -87,11 +113,30 @@ describe("FloatingNav", () => {
     expect(feed.attributes("aria-current")).toBe("page");
   });
 
-  it("NAV-23: Feed and the play button are the only two buttons, nothing left of Feed", async () => {
-    const { w } = await mountAt("/");
+  it("NAV-21: the Feed icon shimmers away from Feed and is plain on it", async () => {
+    const { w, router } = await mountAt("/");
+    const icon = () => w.get('a[aria-label="Feed"] [data-icon]');
 
-    expect(w.findAll("a, button")).toHaveLength(2);
-    expect(w.get("nav div").element.children).toHaveLength(2);
+    expect(icon().classes()).toContain("feed-neon");
+    expect(w.find("#feed-neon").exists()).toBe(true);
+
+    await router.push("/feed");
+    await flushPromises();
+
+    expect(icon().classes()).not.toContain("feed-neon");
+    expect(w.find("#feed-neon").exists()).toBe(false);
+  });
+
+  it("NAV-23: three buttons, in order: play, Feed, profile", async () => {
+    const { w } = await mountAt("/");
+    const controls = w.findAll("a, button");
+
+    expect(controls.map((c) => c.attributes("aria-label"))).toEqual([
+      "Play",
+      "Feed",
+      "Your profile",
+    ]);
+    expect(w.get("nav div").element.children).toHaveLength(3);
   });
 
   it("NAV-22: for a player the button is Play and goes Home from any page", async () => {
@@ -125,22 +170,24 @@ describe("FloatingNav", () => {
     expect(game.returnToGame).not.toHaveBeenCalled();
   });
 
-  it("NAV-22: a manager on Home switches between Host and Play, with the sidebar's icons and words", async () => {
+  it("NAV-22: a manager on Home gets a Host / Play switch, the knob under the current view", async () => {
     manager.value = true;
     view.value = RoomView.Host;
     const { w, router } = await mountAt("/");
     const button = w.get("button");
+    const knob = () => button.get("span");
 
     expect(button.attributes("aria-label")).toBe("Switch to Play");
-    expect(button.get("[data-icon]").attributes("data-icon")).toBe(
-      "switchToPlay"
-    );
+    expect(
+      button.findAll("[data-icon]").map((i) => i.attributes("data-icon"))
+    ).toEqual(["monitor", "feature.ball"]);
+    expect(knob().classes()).not.toContain("translate-x-full");
 
     await button.trigger("click");
     expect(view.value).toBe(RoomView.Play);
     await w.vm.$nextTick();
     expect(button.attributes("aria-label")).toBe("Switch to Host");
-    expect(button.get("[data-icon]").attributes("data-icon")).toBe("play");
+    expect(knob().classes()).toContain("translate-x-full");
     expect(router.currentRoute.value.name).toBe("home");
 
     await button.trigger("click");

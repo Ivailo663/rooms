@@ -38,7 +38,7 @@ import Lock from "~icons/lucide/lock";
 import Lights from "~icons/lucide/sun";
 import Message from "~icons/lucide/message-square";
 import Minus from "~icons/lucide/minus";
-import Monitor from "~icons/lucide/monitor";
+import Monitor from "~icons/lucide/monitor-activity";
 import Muted from "~icons/lucide/volume-x";
 import Options from "~icons/lucide/sliders-horizontal";
 import Parking from "~icons/lucide/square-parking";
@@ -62,10 +62,12 @@ import Spinner from "~icons/lucide/loader-circle";
 import Stop from "~icons/lucide/square";
 import SwitchToPlay from "~icons/lucide/eye";
 import Tag from "~icons/lucide/tag";
-import User from "~icons/lucide/user";
+import UserRound from "~icons/lucide/user-round";
 import UserGone from "~icons/lucide/user-x";
 import Video from "~icons/lucide/film";
 import Water from "~icons/lucide/glass-water";
+import GalleryVertical from "~icons/lucide/gallery-vertical";
+import Users from "~icons/lucide/user-round-group";
 
 export const icons = {
   ai: Ai,
@@ -95,6 +97,7 @@ export const icons = {
   feed: Feed,
   forward: Forward,
   full: Full,
+  galleryVertical: GalleryVertical,
   home: Home,
   image: Image,
   location: Location,
@@ -123,9 +126,10 @@ export const icons = {
   stop: Stop,
   switchToPlay: SwitchToPlay,
   tag: Tag,
-  user: User,
+  user: UserRound,
   userGone: UserGone,
   video: Video,
+  users: Users,
 
   // What a venue offers, keyed by the feature's name (see featureIcons.ts).
   feature: {

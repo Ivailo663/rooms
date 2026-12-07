@@ -55,6 +55,8 @@ const router = createRouter({
       name: "auth",
       component: () => import("@/views/AuthView.vue"),
     },
+    // NAV-16: an unknown address goes home.
+    { path: "/:anyParam(.*)*", redirect: { name: "home" } },
   ],
 });
 
