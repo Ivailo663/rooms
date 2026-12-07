@@ -61,20 +61,23 @@ size. The sidebar and the phone drawer stay as they are beside it.
   page, not a bar across the bottom. On an iPhone it stays above the home
   indicator. On desktop it centres on the content area, not under the
   sidebar.
-- **NAV-21** The centre button is Feed, the nav's main action: a white
-  circle, clearly bigger than the other buttons, that rises out of the top
-  of the bubble with its own shadow. It opens the Feed page ([FEED-01](feed.md)) and shows as the
-  current place while that page is open.
-- **NAV-22** Right of Feed is the play button, icon only.
+- **NAV-21** The centre button is Feed, the nav's main action: a primary
+  circle, clearly bigger than the other buttons, that rises a little out of
+  the bubble. It opens the Feed page ([FEED-01](feed.md)) and shows as the
+  current place while that page is open. Away from Feed its icon shimmers
+  with a slowly turning gradient; on Feed it is plain. With reduced motion
+  the gradient holds still.
+- **NAV-22** Left of Feed is the play button, icon only.
   - For a player it is "Play": it takes them back to playing, Home in Play
     view (their game's hub if they have one, else the deck), from any page.
-  - For someone who manages a venue it is the Host / Play switch, with the
-    same icons and meaning as the collapsed sidebar's switch: on Home it
-    switches between Host and Play view. On any other page it takes them
-    back Home in the view they were last in, without switching: from Feed
-    after their hosted rooms, it lands on their hosted rooms.
-- **NAV-23** Nothing sits left of Feed for now. The nav centres on Feed with
-  the play button beside it, and doesn't leave an empty slot.
+  - For someone who manages a venue it is a two-sided Host / Play switch,
+    with a knob under the current view. On Home a tap switches between Host
+    and Play view. On any other page it takes them back Home in the view
+    they were last in, without switching: from Feed after their hosted
+    rooms, it lands on their hosted rooms.
+- **NAV-23** The nav holds three buttons and nothing else: the play button
+  on the left, Feed in the centre, the profile button on the right
+  (NAV-26).
 - **NAV-24** Every button works by tap, with a touch target of at least
   44px, and has an accessible name: "Feed", "Play", "Switch to Host" or
   "Switch to Play". The current place is announced as current.

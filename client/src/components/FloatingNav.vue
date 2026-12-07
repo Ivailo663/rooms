@@ -94,16 +94,6 @@
         />
       </RouterLink>
 
-      <button
-        type="button"
-        :aria-label="playLabel"
-        :aria-current="onHome ? 'page' : undefined"
-        :class="[side]"
-        disabled
-      >
-        <AppIcon name="users" :strong="onHome" class="text-lg" />
-      </button>
-
       <!-- NAV-26: your own profile, linked the same way as the sidebar's
            avatar (PROF-26). RouterLink marks it current there. -->
       <RouterLink
