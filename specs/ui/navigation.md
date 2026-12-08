@@ -74,7 +74,8 @@ size. The sidebar and the phone drawer stay as they are beside it.
     with a knob under the current view. On Home a tap switches between Host
     and Play view. On any other page it takes them back Home in the view
     they were last in, without switching: from Feed after their hosted
-    rooms, it lands on their hosted rooms.
+    rooms, it lands on their hosted rooms. Off Home the switch is grey, with
+    no primary colour, so it reads as "back", not as a switch about to flip.
 - **NAV-23** The nav holds three buttons and nothing else: the play button
   on the left, Feed in the centre, the profile button on the right
   (NAV-26).
