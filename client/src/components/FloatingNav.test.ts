@@ -207,6 +207,20 @@ describe("FloatingNav", () => {
     expect(game.returnToGame).not.toHaveBeenCalled();
   });
 
+  it("NAV-22: off Home the manager's switch is grey, on Home it shows the primary colour", async () => {
+    manager.value = true;
+    view.value = RoomView.Host;
+    const { w, router } = await mountAt("/feed");
+    const html = () => w.get("button").html();
+
+    expect(html()).not.toContain("text-primary-600");
+
+    await router.push("/");
+    await flushPromises();
+
+    expect(html()).toContain("text-primary-600");
+  });
+
   it("NAV-24: every button is at least 44px, has a name, and the current place is announced", async () => {
     const { w } = await mountAt("/");
 

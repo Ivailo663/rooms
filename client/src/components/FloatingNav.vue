@@ -34,13 +34,11 @@
           :key="option.view"
           aria-hidden="true"
           class="relative z-10 flex flex-1 items-center justify-center transition-colors duration-300"
-          :class="
-            roomView === option.view ? 'text-primary-600' : 'text-surface-400'
-          "
+          :class="switchIconClass(option.view)"
         >
           <AppIcon
             :name="option.icon"
-            :strong="roomView === option.view"
+            :strong="onHome && roomView === option.view"
             class="text-base"
           />
         </span>
@@ -182,6 +180,14 @@ const switchOptions: { view: RoomView; icon: IconName }[] = [
   { view: RoomView.Host, icon: "monitor" },
   { view: RoomView.Play, icon: "feature.ball" },
 ];
+
+// Only on Home does the knob's side take the primary colour. Elsewhere a tap
+// just goes back, so the switch stays grey rather than look about to flip;
+// the knob's side is a shade darker to show which view they'll land in.
+const switchIconClass = (view: RoomView) => {
+  if (roomView.value !== view) return "text-surface-400";
+  return onHome.value ? "text-primary-600" : "text-surface-600";
+};
 
 const play = () => {
   if (managesVenue.value && onHome.value) {
