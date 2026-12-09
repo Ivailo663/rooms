@@ -269,6 +269,18 @@ export interface MediaItem {
   created_at: string;
 }
 
+// GET /feed (FEED-30). One item with who posted it.
+export interface FeedItem extends MediaItem {
+  poster: { id: number; name: string; picture_url: string | null };
+}
+
+// GET /feed?cursor=<next>. `next` is opaque: pass it back unchanged for the
+// following page of the same visit; null means the stream has ended.
+export interface FeedPage {
+  items: FeedItem[];
+  next: string | null;
+}
+
 // POST /media. posterPath is the small picture the grid loads (PROF-72): the
 // 400 px copy of a photo or a still frame of a video, in the same folder.
 export interface CreateMediaRequest {

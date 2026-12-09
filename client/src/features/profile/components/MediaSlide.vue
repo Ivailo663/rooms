@@ -142,7 +142,7 @@ const toggleMute = () => {
   const el = video.value;
   if (el) {
     el.muted = !props.muted;
-    if (el.paused) void play(el);
+    if (el.paused) play(el);
   }
   emit("toggleMute");
 };
@@ -155,7 +155,7 @@ watch(
     if (!el) return;
     if (active) {
       el.muted = props.muted;
-      void play(el);
+      play(el);
     } else {
       el.pause();
       el.currentTime = 0;

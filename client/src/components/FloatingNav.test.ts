@@ -26,6 +26,7 @@ vi.mock("@/features/rooms/composables/useGameMode", () => ({
 }));
 
 import FloatingNav from "./FloatingNav.vue";
+import { feedRestarts } from "@/features/feed/composables/feedVisit";
 
 const Blank = { template: "<div />" };
 let wrapper: VueWrapper | undefined;
@@ -192,6 +193,20 @@ describe("FloatingNav", () => {
 
     await button.trigger("click");
     expect(view.value).toBe(RoomView.Host);
+  });
+
+  it("FEED-16: the Feed button restarts the feed only when already on it", async () => {
+    const before = feedRestarts.value;
+    const { w, router } = await mountAt("/");
+
+    await w.get('a[aria-label="Feed"]').trigger("click");
+    await flushPromises();
+    expect(router.currentRoute.value.name).toBe("feed");
+    expect(feedRestarts.value).toBe(before);
+
+    await w.get('a[aria-label="Feed"]').trigger("click");
+    await flushPromises();
+    expect(feedRestarts.value).toBe(before + 1);
   });
 
   it("NAV-22: a manager off Home goes back Home in the view they were in, without switching", async () => {

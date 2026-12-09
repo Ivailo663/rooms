@@ -63,7 +63,7 @@
         :to="{ name: 'feed' }"
         aria-label="Feed"
         class="!mx-1 !-my-2 flex size-14 -translate-y-3 touch-manipulation items-center justify-center rounded-full bg-gradient-to-b from-primary-400 to-primary-600 text-white shadow-lg shadow-primary-500/40 outline-none ring-4 ring-white/80 transition-transform duration-150 active:scale-95 focus-visible:ring-emerald-400"
-        @click="tap()"
+        @click="tap(onFeed ? restartFeed : undefined)"
       >
         <!-- Away from Feed the icon's strokes are painted with a neon gradient
              that turns forever, inviting a tap; on Feed it's plain white.
@@ -116,6 +116,7 @@ import type { IconName } from "@/icons";
 import { Cap, useRoleStore } from "@/stores/role";
 import { useAuthStore } from "@/stores/auth";
 import { RoomView } from "@/constants";
+import { restartFeed } from "@/features/feed/composables/feedVisit";
 import { useRoomView } from "@/composables/useRoomView";
 import { useGameMode } from "@/features/rooms/composables/useGameMode";
 

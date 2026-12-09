@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="!authStore.initialized"
-    class="flex min-h-screen items-center justify-center bg-surface-50"
+    class="flex min-h-[100dvh] items-center justify-center bg-surface-50"
   >
     <div class="flex items-center !gap-3 text-surface-400">
       <AppIcon name="spinner" spin class="text-xl" />
@@ -14,7 +14,7 @@
 
   <div
     v-else
-    class="flex min-h-screen bg-gradient-to-b from-slate-50 via-sky-50/40 to-emerald-50/30"
+    class="flex h-[100dvh] bg-gradient-to-b from-slate-50 via-sky-50/40 to-emerald-50/30"
   >
     <!-- NAV-15: signing in sets the user before the app leaves /auth. -->
     <AppSidebar v-if="authStore.user && route.name !== 'auth'" />
@@ -25,10 +25,16 @@
          Only the safe area under an iPhone's home indicator is kept clear
          (0 everywhere else). Wider screens keep the usual 16px. The floating
          nav sits in the column, not in the scroller, so it stays put while
-         the page scrolls under it (NAV-20, NAV-25). -->
+         the page scrolls under it (NAV-20, NAV-25). The Feed fills the column
+         edge to edge and does its own scrolling (FEED-10). -->
     <div class="relative h-[100dvh] min-w-0 flex-1">
       <div
-        class="h-full overflow-y-auto !px-4 !pt-4 !pb-[env(safe-area-inset-bottom)] md:!pb-4"
+        class="h-full"
+        :class="
+          route.name === 'feed'
+            ? 'overflow-hidden'
+            : 'overflow-y-auto !px-4 !pt-4 !pb-[env(safe-area-inset-bottom)] md:!pb-4'
+        "
       >
         <RouterView />
       </div>

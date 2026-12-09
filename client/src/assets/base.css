@@ -70,8 +70,17 @@
   display: none;
 }
 
+/* No rubber-band bounce of the whole page on phones; inner scrollers still
+   scroll as usual. */
+html,
 body {
-  min-height: 100vh;
+  overscroll-behavior: none;
+}
+
+/* dvh is the height actually visible, with the phone's address bar showing.
+   100vh would be taller and let the whole page slide. */
+body {
+  min-height: 100dvh;
   background-color: #f8fafc;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

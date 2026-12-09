@@ -141,8 +141,8 @@ export const useMediaUploads = (playerId: MaybeRefOrGetter<number>) => {
     refusal.value = null;
     for (const file of files) {
       const videoType = clipType(file);
-      if (videoType) void upload("video", () => prepareClip(file, videoType));
-      else if (isPhoto(file)) void upload("photo", () => preparePhoto(file));
+      if (videoType) upload("video", () => prepareClip(file, videoType));
+      else if (isPhoto(file)) upload("photo", () => preparePhoto(file));
       else refusal.value = mediaRefusal(file);
     }
   };
