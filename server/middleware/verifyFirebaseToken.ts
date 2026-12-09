@@ -13,6 +13,7 @@ export const AUTHENTICATED_PATHS = [
   "/players",
   "/cities",
   "/media",
+  "/feed",
 ];
 
 // Plain express types in the signature: before this runs, `res.locals.user` is

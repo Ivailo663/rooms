@@ -282,7 +282,7 @@ const sidebarClass = computed(() => {
   // down). Holding each row at its final width (w-72 less p-3 and the border)
   // lets the card's overflow-hidden reveal it instead.
   return [
-    "sticky top-4 rounded-xl h-[calc(100vh-2rem)] border",
+    "sticky top-4 rounded-xl h-[calc(100dvh-2rem)] border",
     expanded.value
       ? "w-72 !p-3 opacity-100 *:min-w-[calc(18rem-1.5rem-2px)]"
       : "w-16 !p-2 opacity-100 items-center",

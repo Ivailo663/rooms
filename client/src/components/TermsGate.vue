@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 !px-4"
+    class="flex min-h-[100dvh] items-center justify-center bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 !px-4"
   >
     <form class="w-full max-w-[380px]" @submit.prevent="handleContinue">
       <div class="!mb-6 text-center">

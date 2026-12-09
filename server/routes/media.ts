@@ -24,7 +24,7 @@ const KIND_TYPES: Record<MediaKind, { types: string[]; refusal: string }> = {
 const isUniqueViolation = (error: unknown): boolean =>
   (error as { code?: string } | null)?.code === "P2002";
 
-const toMediaItem = (
+export const toMediaItem = (
   media: Pick<Media, "id" | "kind" | "path" | "poster_path" | "created_at">,
 ): MediaItem => ({
   id: media.id,
@@ -34,7 +34,7 @@ const toMediaItem = (
   created_at: media.created_at.toISOString(),
 });
 
-const MEDIA_SELECT = {
+export const MEDIA_SELECT = {
   id: true,
   kind: true,
   path: true,
